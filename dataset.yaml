@@ -6,63 +6,55 @@
 # Changer de dataset = réécrire CE fichier + src/download.py, pas le pipeline.
 # Garder exactement les mêmes clés ; seules les valeurs changent.
 # =============================================================================
-name: german-credit
-description: Demandes de crédit à la consommation d'une banque allemande (données 1973-1975, publiées à l'UCI en 1994)
+name: lapd-crime-clearance
+description: Affaires criminelles signalées au LAPD (zones 1 et 4, 2020-2023) ; prédire si l'affaire est élucidée
 source:
-  url: https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data
-  license: CC BY 4.0
+  url: https://data.lacity.org/Public-Safety/Crime-Data-from-2020-to-2024/2nrs-mtv8/about_data
+  license: CC0 1.0
   citation: >-
-    Hofmann, H. (1994). Statlog (German Credit Data). UCI Machine Learning Repository.
-    https://doi.org/10.24432/C5NC77
+    Los Angeles Police Department. Crime Data from 2020 to 2024.
+    City of Los Angeles Open Data portal.
 
 # Fichier produit par src/download.py (versionné ensuite avec DVC)
 raw_path: data/raw/dataset.csv
 
 target:
-  column: credit_risk
-  positive_class: bad          # la classe « à risque » que le modèle doit détecter
+  column: cleared
+  positive_class: 1            # 1 = affaire élucidée (Status différent de IC)
 
 features:
   numeric:
-    - duration                 # durée du crédit (mois)
-    - credit_amount            # montant (DM)
-    - installment_commitment   # mensualité en % du revenu disponible (1-4)
-    - residence_since          # ancienneté dans le logement (1-4)
-    - age                      # âge (années)
-    - existing_credits         # crédits en cours dans la banque
-    - num_dependents           # personnes à charge
+    - TIME OCC                 # heure de l'incident (hhmm)
+    - Vict Age                 # âge de la victime (0 ou moins = inconnu, traité en manquant)
+    - LAT                      # latitude arrondie à 2 décimales
+    - LON                      # longitude arrondie à 2 décimales
+    - report_delay_days        # délai entre l'incident et le signalement
+    - weapon_present           # 1 si une arme est notée
   categorical:
-    - checking_status
-    - credit_history
-    - purpose
-    - savings_status
-    - employment
-    - personal_status
-    - other_parties
-    - property_magnitude
-    - other_payment_plans
-    - housing
-    - job
-    - own_telephone
-    - foreign_worker
+    - AREA
+    - Rpt Dist No
+    - Part 1-2
+    - Crm Cd
+    - Vict Sex
+    - Vict Descent
+    - Premis Cd
 
 # Attributs sensibles : analysés au Lab 8 (équité) et surveillés au Lab 7.
-# « bins » : découpage d'un attribut numérique en groupes (bornes, labels).
 sensitive:
-  - column: age
+  - column: Vict Age
     bins: [0, 25, 120]
     labels: ["<25", ">=25"]
-  - column: personal_status
-  - column: foreign_worker
+  - column: Vict Sex
+  - column: Vict Descent
 
 metrics:
   primary: roc_auc             # métrique de sélection et de promotion du modèle
-  promotion_threshold: 0.70    # gate : en dessous, le modèle n'est pas promu
-  # Coût métier d'une erreur (matrice de coûts fournie avec le dataset) :
-  # accorder un crédit à un mauvais payeur (faux négatif) coûte 5,
-  # refuser un bon payeur (faux positif) coûte 1.
+  promotion_threshold: 0.70    # provisoire : à fixer après un premier modèle de référence
+  # Coût métier (provisoire, à valider avec l'enseignant) :
+  # manquer une affaire élucidable (faux négatif) coûte 3,
+  # une vérification inutile (faux positif) coûte 1.
   cost_matrix:
-    false_negative: 5
+    false_negative: 3
     false_positive: 1
 
 split:
