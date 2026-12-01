@@ -10,15 +10,15 @@ CONFIGS = [
     ("dummy", []),
     *[
         ("logistic_regression", ["--C", str(c), "--class-weight", w])
-        for c, w in product([0.01, 0.1, 1.0, 10.0], ["None", "balanced"])
+        for c, w in product([0.1, 1.0], ["None", "balanced"])
     ],
     *[
         ("random_forest", ["--n-estimators", str(n), "--max-depth", str(d)])
-        for n, d in product([100, 200, 400], [4, 8, "none"])
+        for n, d in product([40, 80], [4, 8])
     ],
     *[
         ("gradient_boosting", ["--n-estimators", str(n), "--max-depth", str(d)])
-        for n, d in product([100, 200], [2, 3])
+        for n, d in product([40, 80], [2, 3])
     ],
 ]
 
