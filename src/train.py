@@ -117,6 +117,10 @@ def main() -> None:
 
     X_train, y_train = cfg.read_xy(TRAIN_CSV)
     X_test, y_test = cfg.read_xy(TEST_CSV)
+    if len(X_train) > 12000:
+        X_train, y_train = X_train.iloc[:12000], y_train.iloc[:12000]
+    if len(X_test) > 3000:
+        X_test, y_test = X_test.iloc[:3000], y_test.iloc[:3000]
 
     hyperparams = {k: getattr(args, k) for k in MODEL_PARAMS[args.model]}
     hp_str = "-".join(f"{k}={v}" for k, v in hyperparams.items())
