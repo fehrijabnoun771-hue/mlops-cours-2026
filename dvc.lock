@@ -1,0 +1,40 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python -m src.download
+    deps:
+    - path: src/dataset_config.py
+      hash: md5
+      md5: 3dfbc7152adfcc892ce94654d08a25e0
+      size: 8225
+    - path: src/download.py
+      hash: md5
+      md5: 43297b09d36a08f86d1beb3b34e94fba
+      size: 3959
+    params:
+      dataset.yaml:
+        features:
+          numeric:
+          - TIME OCC
+          - Vict Age
+          - LAT
+          - LON
+          - report_delay_days
+          - weapon_present
+          categorical:
+          - AREA
+          - Rpt Dist No
+          - Part 1-2
+          - Crm Cd
+          - Vict Sex
+          - Vict Descent
+          - Premis Cd
+        raw_path: data/raw/dataset.csv
+        target:
+          column: cleared
+          positive_class: 1
+    outs:
+    - path: data/raw/dataset.csv
+      hash: md5
+      md5: 655ac74f25346cd016bcb1bcaf4d2ff2
+      size: 4087589
