@@ -1,0 +1,626 @@
+{
+  "expectations": [
+    {
+      "id": "e43289b2-1f5f-426d-9331-55e0c15b8319",
+      "kwargs": {
+        "column_set": [
+          "TIME OCC",
+          "Vict Age",
+          "LAT",
+          "LON",
+          "report_delay_days",
+          "weapon_present",
+          "AREA",
+          "Rpt Dist No",
+          "Part 1-2",
+          "Crm Cd",
+          "Vict Sex",
+          "Vict Descent",
+          "Premis Cd",
+          "cleared"
+        ],
+        "exact_match": false
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "966e1222-34df-4d2b-93dd-937322f0c233",
+      "kwargs": {
+        "min_value": 6722
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "6f4850f3-4b4b-437d-bb42-20a6e35a4da6",
+      "kwargs": {
+        "column": "TIME OCC"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "68c0dda7-2b5d-463f-8e00-5e03afce12de",
+      "kwargs": {
+        "column": "TIME OCC",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "cab9266b-2a05-4bec-9b97-a5d8000f2838",
+      "kwargs": {
+        "column": "Vict Age",
+        "mostly": 0.502
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "d78ed44c-5c6e-4c4b-ac31-96d10101f129",
+      "kwargs": {
+        "column": "Vict Age",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "984a308e-b2e4-47c5-9213-5190cf2978a2",
+      "kwargs": {
+        "column": "LAT",
+        "mostly": 0.993
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "e35a11a7-c131-4853-aae9-affca496075e",
+      "kwargs": {
+        "column": "LAT",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "b93abfa9-a267-4030-9d61-8b542444b4bb",
+      "kwargs": {
+        "column": "LON",
+        "mostly": 0.993
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "6dd76534-2352-441f-87a2-c88a1eba1f01",
+      "kwargs": {
+        "column": "LON",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "0766eb38-6a16-4b21-94e1-bd26ff5f2e5a",
+      "kwargs": {
+        "column": "report_delay_days"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f0b325b1-eaad-4e31-b6b5-e04752a970cb",
+      "kwargs": {
+        "column": "report_delay_days",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "17d165f5-a24a-4b68-bb0e-6fc2647067fc",
+      "kwargs": {
+        "column": "weapon_present"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "44ea22ad-0ae7-4ec4-bdba-850e9f065d28",
+      "kwargs": {
+        "column": "weapon_present",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "acaae107-0cef-494e-a999-b0246e5efbea",
+      "kwargs": {
+        "column": "AREA"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "20981980-a1e9-4212-8e74-68fd481e5328",
+      "kwargs": {
+        "column": "AREA",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "66268889-2210-4dea-9eda-e2ed2873e42d",
+      "kwargs": {
+        "column": "Rpt Dist No"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "96eee89c-e389-44e6-a241-4daaeb0a4a7b",
+      "kwargs": {
+        "column": "Rpt Dist No",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "bbfdc517-49cc-4c0c-bbdf-acfe50e57c2b",
+      "kwargs": {
+        "column": "Part 1-2"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "44ddf665-3946-4fe5-bc2d-bea6190d70fb",
+      "kwargs": {
+        "column": "Part 1-2",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "6416cdbc-3153-45af-a617-abd8a52c118f",
+      "kwargs": {
+        "column": "Crm Cd"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "b68062c0-25a4-4692-b76c-f1bea5c56c1f",
+      "kwargs": {
+        "column": "Crm Cd",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "d0c4d618-7bb1-4bef-8d5a-ccac74016b90",
+      "kwargs": {
+        "column": "Vict Sex"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "df7c755e-b716-418b-921b-a93ef1248df2",
+      "kwargs": {
+        "column": "Vict Sex",
+        "type_list": [
+          "object",
+          "str",
+          "string",
+          "category"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "a488550c-9c74-4c8a-a865-a9c8b80d9288",
+      "kwargs": {
+        "column": "Vict Descent"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "e476e5dc-374f-462b-b532-0a51c02e7d61",
+      "kwargs": {
+        "column": "Vict Descent",
+        "type_list": [
+          "object",
+          "str",
+          "string",
+          "category"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "dcc17337-3d1d-42a8-8422-746f3eb8de9f",
+      "kwargs": {
+        "column": "Premis Cd"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "a3b3d7d7-7b9e-4146-9aaf-5effcdf03918",
+      "kwargs": {
+        "column": "Premis Cd",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "b7cf3fbe-38f0-436b-8209-576c8287a84e",
+      "kwargs": {
+        "column": "cleared"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "154e1fbb-7297-4d2a-94b1-8465cf4cdb43",
+      "kwargs": {
+        "column": "cleared",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "a9509c31-6672-49d5-a0dc-a7bb042da027",
+      "kwargs": {
+        "column": "TIME OCC",
+        "max_value": 4717.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "8f8ead90-1559-42c5-91ba-a81c6ccc39e2",
+      "kwargs": {
+        "column": "Vict Age",
+        "max_value": 196.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "6e4ef5f0-276a-4fdb-893c-de2459ee24c0",
+      "kwargs": {
+        "column": "LAT",
+        "max_value": 34.21,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "2939e030-a3b0-4f5e-b9f0-cc83e3dd881d",
+      "kwargs": {
+        "column": "LON",
+        "max_value": -118.05,
+        "min_value": -118.38,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "376cf3ea-f80a-421b-8b75-be20c431af4d",
+      "kwargs": {
+        "column": "report_delay_days",
+        "max_value": 2470.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "3c62b0f3-4dcc-4b94-a2ec-9420c64e76e6",
+      "kwargs": {
+        "column": "weapon_present",
+        "max_value": 2.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "e90d4afa-dfea-488c-bb28-12c153eb8168",
+      "kwargs": {
+        "column": "AREA",
+        "max_value": 7.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "166001f5-65ff-463a-870f-bcceb9ae9bcd",
+      "kwargs": {
+        "column": "Rpt Dist No",
+        "max_value": 897.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "bee98475-a765-4e52-86b2-52dc1ab3b796",
+      "kwargs": {
+        "column": "Part 1-2",
+        "max_value": 3.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "2b0760ea-f7e6-44fe-ab0f-49eb5a2531a1",
+      "kwargs": {
+        "column": "Crm Cd",
+        "max_value": 1802.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "2209c52a-c813-4fac-bc37-b26dc81c640f",
+      "kwargs": {
+        "column": "Premis Cd",
+        "max_value": 1943.0,
+        "min_value": -973.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "4c0f2fc0-b588-4def-88e5-e731d1dcda5b",
+      "kwargs": {
+        "column": "Vict Sex",
+        "mostly": 0.99,
+        "value_set": [
+          "F",
+          "M",
+          "X"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "364135a4-6c73-4c04-8d34-61ccc12962cc",
+      "kwargs": {
+        "column": "Vict Descent",
+        "mostly": 0.99,
+        "value_set": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "O",
+          "P",
+          "S",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Z"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "d9106ba8-3895-4e07-a1d4-7355db047eca",
+      "kwargs": {
+        "column": "cleared",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "description": "Au moins 8% de \u00ab 1 \u00bb",
+      "id": "e8bbdb81-7341-44aa-b8e9-14a0aa40fa1e",
+      "kwargs": {
+        "column": "cleared",
+        "mostly": 0.085,
+        "value_set": [
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "description": "Au plus 34% de \u00ab 1 \u00bb",
+      "id": "6aa4432d-5db9-4c99-b554-31e7648af5e4",
+      "kwargs": {
+        "column": "cleared",
+        "mostly": 0.661,
+        "value_set": [
+          0
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "a6cb446b-fd38-4c1e-8509-d6548876ea33",
+  "meta": {
+    "great_expectations_version": "1.23.2"
+  },
+  "name": "scoring_contract",
+  "notes": null
+}
