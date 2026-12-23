@@ -1,4 +1,3 @@
-# Fichier : infra/airflow/docker-compose.override.yaml
 # Adaptations du docker-compose.yaml OFFICIEL d'Airflow (téléchargé par
 # install.sh, non modifié) pour le cours. Docker Compose fusionne
 # automatiquement ce fichier avec docker-compose.yaml.

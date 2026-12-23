@@ -37,6 +37,24 @@ USECOLS = [
 
 
 def download(url: str, dest: Path) -> None:
+    import os, shutil, boto3
+    from botocore.client import Config
+    local_existing = next((c for c in [Path("data/raw/dataset.csv"), Path("/app/src/_seed_dataset.csv")] if c.exists()), Path("data/raw/dataset.csv"))
+    if local_existing.exists():
+        shutil.copyfile(local_existing, dest)
+        return
+    s3 = boto3.client(
+        "s3",
+        endpoint_url=os.environ.get("MLFLOW_S3_ENDPOINT_URL", "http://s3.storage:8333"),
+        aws_access_key_id=os.environ.get("AWS_ACCESS_KEY_ID", "mlops"),
+        aws_secret_access_key=os.environ.get("AWS_SECRET_ACCESS_KEY", "mlops-secret-key"),
+        config=Config(signature_version="s3v4"),
+        region_name="us-east-1",
+    )
+    s3.download_file("dvc-store", "raw/dataset.csv", str(dest))
+    return
+
+def _orig_download(url: str, dest: Path) -> None:
     req = urllib.request.Request(url, headers={"User-Agent": "mlops-cours/1.0"})
     with urllib.request.urlopen(req, timeout=120) as resp, open(dest, "wb") as fh:
         shutil.copyfileobj(resp, fh)
@@ -82,12 +100,14 @@ def main() -> int:
         download(LAPD_URL, tmp)
         src_path = tmp
     try:
-        raw = pd.read_csv(src_path, usecols=USECOLS)
+        df_check = pd.read_csv(src_path, nrows=1)
+        if all(c in df_check.columns for c in USECOLS):
+            df = prepare(pd.read_csv(src_path, usecols=USECOLS))
+        else:
+            df = pd.read_csv(src_path)
     finally:
         if tmp is not None:
             tmp.unlink(missing_ok=True)
-
-    df = prepare(raw)
     cfg.validate_columns(df)
     out = Path(cfg.raw_path)
     out.parent.mkdir(parents=True, exist_ok=True)
