@@ -40,9 +40,18 @@ PORT = int(os.getenv("CT_WEBHOOK_PORT", "8095"))
 WEBHOOK_URL = os.getenv("CT_WEBHOOK_URL", f"http://localhost:{PORT}/drift")
 MIN_DRIFT_SHARE = float(os.getenv("CT_MIN_DRIFT_SHARE", "0.1"))  # >= 10 % des variables
 COOLDOWN_SECONDS = int(os.getenv("CT_COOLDOWN_SECONDS", "600"))
-AUTO_RELEASE = os.getenv("CT_AUTO_RELEASE", "1") == str(int(True))  # mise en prod après promotion
-AUTO_PROMOTE = os.getenv("CT_AUTO_PROMOTE", "1") == str(int(True))  # 0 : canary laissé au Lab 7
-LOCAL_CI = os.getenv("CT_LOCAL_CI", "0") == str(int(True))  # 1 : build local au lieu de GitHub
+AUTO_RELEASE = os.getenv("CT_AUTO_RELEASE", "1").lower() in (
+    "true",
+    "yes",
+)  # mise en prod après promotion
+AUTO_PROMOTE = os.getenv("CT_AUTO_PROMOTE", "1").lower() in (
+    "true",
+    "yes",
+)  # 0 : canary laissé au Lab 7
+LOCAL_CI = os.getenv("CT_LOCAL_CI", "0").lower() in (
+    "true",
+    "yes",
+)  # 1 : build local au lieu de GitHub
 
 cfg = load_config()
 
