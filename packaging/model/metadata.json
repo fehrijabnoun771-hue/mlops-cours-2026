@@ -2,8 +2,8 @@
   "dataset": "lapd-crime-clearance",
   "model_name": "scoring-model",
   "model_alias": "champion",
-  "model_version": "13",
-  "run_id": "7e3f60a965894919824c1218a1f930ca",
+  "model_version": "14",
+  "run_id": "fff56ae4e9a043caa8a5ec9112339824",
   "target": "cleared",
   "positive_class": "1",
   "threshold": 0.613448,
@@ -28,6 +28,6 @@
     ]
   },
   "onnx_opset": 17,
-  "onnx_sha256": "fa9d690dca99e3575732edc79761a457f8719eb42df4a01aafe627bf9e2e5398",
-  "exported_at": "2026-12-24T16:14:00+00:00"
+  "onnx_sha256": "986a31482fe0000be63ccdadab98ed37c9cc2931cc60e0c4344a735a7ca44bde",
+  "exported_at": "2026-12-24T22:04:43+00:00"
 }
