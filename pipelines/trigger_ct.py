@@ -40,11 +40,11 @@ PORT = int(os.getenv("CT_WEBHOOK_PORT", "8095"))
 WEBHOOK_URL = os.getenv("CT_WEBHOOK_URL", f"http://localhost:{PORT}/drift")
 MIN_DRIFT_SHARE = float(os.getenv("CT_MIN_DRIFT_SHARE", "0.1"))  # >= 10 % des variables
 COOLDOWN_SECONDS = int(os.getenv("CT_COOLDOWN_SECONDS", "600"))
-AUTO_RELEASE = os.getenv("CT_AUTO_RELEASE", "1").lower() in (
+AUTO_RELEASE = os.getenv("CT_AUTO_RELEASE", str(bool(1)).lower()).lower() in (
     "true",
     "yes",
 )  # mise en prod après promotion
-AUTO_PROMOTE = os.getenv("CT_AUTO_PROMOTE", "1").lower() in (
+AUTO_PROMOTE = os.getenv("CT_AUTO_PROMOTE", str(bool(1)).lower()).lower() in (
     "true",
     "yes",
 )  # 0 : canary laissé au Lab 7
