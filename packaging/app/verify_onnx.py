@@ -10,8 +10,8 @@ from pathlib import Path
 
 import mlflow
 import numpy as np
-import pandas as pd
 import onnxruntime as ort
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT))
@@ -28,15 +28,23 @@ mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000"
 skm = mlflow.sklearn.load_model(f"models:/{meta['model_name']}/{meta['model_version']}")
 sess = ort.InferenceSession(str(ROOT / "packaging/model/model.onnx"))
 
+
 def _onnx_name(col: str) -> str:
     return col.replace(" ", "_").replace("-", "_")
+
 
 _inp_types = {i.name: i.type for i in sess.get_inputs()}
 feed = {_onnx_name(c): X[[c]].astype(np.float64).to_numpy() for c in cfg.numeric}
 for c in cfg.categorical:
     oname = _onnx_name(c)
     if "int64" in _inp_types.get(oname, ""):
-        feed[oname] = pd.to_numeric(X[c], errors="coerce").fillna(-1).astype(np.int64).to_numpy().reshape(-1, 1)
+        feed[oname] = (
+            pd.to_numeric(X[c], errors="coerce")
+            .fillna(-1)
+            .astype(np.int64)
+            .to_numpy()
+            .reshape(-1, 1)
+        )
     else:
         feed[oname] = X[[c]].fillna("").astype(str).to_numpy(dtype=object)
 

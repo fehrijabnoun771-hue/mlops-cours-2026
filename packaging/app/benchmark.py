@@ -30,12 +30,19 @@ X, _ = cfg.read_xy(ROOT / "data/processed/test.csv")  # numériques en float64
 def onnx_feed(df: pd.DataFrame) -> dict[str, np.ndarray]:
     def _oname(col: str) -> str:
         return col.replace(" ", "_").replace("-", "_")
+
     inp_types = {i.name: i.type for i in ox.get_inputs()}
     feed = {_oname(c): df[[c]].astype(np.float64).to_numpy() for c in cfg.numeric}
     for c in cfg.categorical:
         oname = _oname(c)
         if "int64" in inp_types.get(oname, ""):
-            feed[oname] = pd.to_numeric(df[c], errors="coerce").fillna(-1).astype(np.int64).to_numpy().reshape(-1, 1)
+            feed[oname] = (
+                pd.to_numeric(df[c], errors="coerce")
+                .fillna(-1)
+                .astype(np.int64)
+                .to_numpy()
+                .reshape(-1, 1)
+            )
         else:
             feed[oname] = df[[c]].fillna("").astype(str).to_numpy(dtype=object)
     return feed

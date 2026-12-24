@@ -127,7 +127,9 @@ def main() -> None:
     run_name = f"{args.model}-{hp_str}" if hp_str else args.model
 
     threshold = decision_threshold(cfg, hyperparams.get("class_weight"), y_train)
-    launched_by = os.environ.get("LAUNCHED_BY") or ("dvc" if os.environ.get("DVC_STAGE") else "manual")
+    launched_by = os.environ.get("LAUNCHED_BY") or (
+        "dvc" if os.environ.get("DVC_STAGE") else "manual"
+    )
 
     mlflow.set_experiment(EXPERIMENT)
     with mlflow.start_run(run_name=run_name) as run:
@@ -137,19 +139,23 @@ def main() -> None:
         proba = model.predict_proba(X_test)[:, 1]
         metrics = compute_metrics(cfg, y_test, proba, threshold)
 
-        mlflow.log_params({
-            "model": args.model,
-            "random_state": args.random_state,
-            "decision_threshold": round(threshold, 6),
-            **{k: str(v) for k, v in hyperparams.items()},
-        })
+        mlflow.log_params(
+            {
+                "model": args.model,
+                "random_state": args.random_state,
+                "decision_threshold": round(threshold, 6),
+                **{k: str(v) for k, v in hyperparams.items()},
+            }
+        )
         mlflow.log_metrics(metrics)
-        mlflow.set_tags({
-            "model_type": args.model,
-            "dataset": cfg.name,
-            "data_md5": raw_data_md5(),
-            "launched_by": launched_by,
-        })
+        mlflow.set_tags(
+            {
+                "model_type": args.model,
+                "dataset": cfg.name,
+                "data_md5": raw_data_md5(),
+                "launched_by": launched_by,
+            }
+        )
 
         signature = infer_signature(X_train.head(5), model.predict_proba(X_train.head(5)))
         mlflow.sklearn.log_model(
@@ -185,6 +191,7 @@ if __name__ == "__main__":
 
 def file_md5(path: str | Path) -> str:
     import hashlib
+
     h = hashlib.md5()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(8192), b""):

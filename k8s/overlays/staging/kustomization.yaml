@@ -8,7 +8,7 @@ resources:
   - ../../base
 images:
   - name: scoring-api
-    newName: ghcr.io/votre_user/mlops-cours-2026/scoring-api
+    newName: ghcr.io/fehrijabnoun771-hue/mlops-cours-2026/scoring-api
     newTag: "0.0.0"
 patches:
   # Économie de RAM : zéro pod quand personne n'appelle (scale-to-zero), un seul au plus
