@@ -37,9 +37,17 @@ USECOLS = [
 
 
 def download(url: str, dest: Path) -> None:
-    import os, shutil, boto3
+    import os
+    import shutil
+
+    import boto3
     from botocore.client import Config
-    for candidate in (Path("data/raw/dataset.csv"), Path("/app/gx/seed_dataset.bin"), Path("gx/seed_dataset.bin")):
+
+    for candidate in (
+        Path("data/raw/dataset.csv"),
+        Path("/app/gx/seed_dataset.bin"),
+        Path("gx/seed_dataset.bin"),
+    ):
         if candidate.exists():
             shutil.copyfile(candidate, dest)
             return
@@ -53,6 +61,7 @@ def download(url: str, dest: Path) -> None:
     )
     s3.download_file("dvc-store", "raw/dataset.csv", str(dest))
     return
+
 
 def _orig_download(url: str, dest: Path) -> None:
     req = urllib.request.Request(url, headers={"User-Agent": "mlops-cours/1.0"})
@@ -95,7 +104,7 @@ def main() -> int:
     if args.from_file:
         src_path, tmp = Path(args.from_file), None
     else:
-        tmp = Path(tempfile.NamedTemporaryFile(suffix=".csv", delete=False).name)
+        tmp = Path(tempfile.NamedTemporaryFile(suffix=".csv", delete=False).name)  # noqa: SIM115
         print("Téléchargement du CSV complet (plusieurs minutes)…")
         download(LAPD_URL, tmp)
         src_path = tmp
@@ -115,7 +124,7 @@ def main() -> int:
 
     share = (df[cfg.target] == int(cfg.positive_class)).mean()
     size_mb = out.stat().st_size / 1e6
-    print(f"{len(df)} lignes -> {out} ({size_mb:.1f} Mo) · classe '{cfg.positive_class}' : {share:.0%}")
+    print(f"{len(df)} lignes -> {out} ({size_mb:.1f} Mo) · {cfg.positive_class} : {share:.0%}")
     if len(df) > 100_000 or size_mb > 50:
         print("ATTENTION : limites du cours dépassées (100 000 lignes / 50 Mo)")
     return 0

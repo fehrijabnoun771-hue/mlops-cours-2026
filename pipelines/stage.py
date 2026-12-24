@@ -14,10 +14,7 @@ ou Airflow. Ce module est copié dans l'image du pipeline (pipelines/Dockerfile)
 
 from __future__ import annotations
 
-import argparse
-import json
 import os
-import re
 import shutil
 import subprocess
 import sys

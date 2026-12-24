@@ -1,4 +1,5 @@
 from kfp.dsl import HTML, Markdown
+
 """Composants KFP du pipeline de scoring (Lab 2).
 
 Chaque composant tourne dans l'image « projet » PIPELINE_IMAGE (pipelines/Dockerfile), qui
@@ -11,10 +12,18 @@ DANS la fonction (ils sont résolus dans l'image) et aucune valeur par défaut d
 paramètre ne doit dépendre d'une constante de ce module.
 """
 
-import os
+import os  # noqa: E402
 
-from kfp import dsl
-from kfp.dsl import Artifact, ClassificationMetrics, Dataset, Input, Metrics, Model, Output
+from kfp import dsl  # noqa: E402
+from kfp.dsl import (  # noqa: E402
+    Artifact,
+    ClassificationMetrics,
+    Dataset,
+    Input,
+    Metrics,
+    Model,
+    Output,
+)
 
 # Image construite et poussée à l'étape 2.4. Nouveau code dans l'image = nouveau tag.
 # Surcharge possible à la compilation : PIPELINE_IMAGE=… python -m pipelines.scoring_pipeline
@@ -63,6 +72,7 @@ def validate_data(
     summary = json.loads(Path(report.path).read_text())
     for name in ("n_checks", "n_failed", "rows", "positive_rate"):
         checks.log_metric(name, summary[name])
+
 
 @dsl.component(base_image=PIPELINE_IMAGE, install_kfp_package=False)
 def prepare_features(

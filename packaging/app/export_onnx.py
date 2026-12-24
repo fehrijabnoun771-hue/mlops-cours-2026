@@ -48,7 +48,10 @@ print(
 #    float64 pour les numériques : voir onnx_ready(), point (b).
 _pre_tmp = next(step for _, step in model.steps if isinstance(step, ColumnTransformer))
 _ohe_cats = _pre_tmp.named_transformers_["cat"].steps[-1][1].categories_ if cfg.categorical else []
-_cat_is_int = {c: np.issubdtype(cats.dtype, np.integer) for c, cats in zip(cfg.categorical, _ohe_cats)}
+_cat_is_int = {
+    c: np.issubdtype(cats.dtype, np.integer)
+    for c, cats in zip(cfg.categorical, _ohe_cats, strict=False)
+}
 
 initial_types = [(c, DoubleTensorType([None, 1])) for c in cfg.numeric] + [
     (c, Int64TensorType([None, 1]) if _cat_is_int.get(c, False) else StringTensorType([None, 1]))
@@ -63,26 +66,36 @@ def onnx_ready(pipeline):
     if cfg.categorical:
         from sklearn.impute import SimpleImputer
         from sklearn.pipeline import Pipeline as SkPipeline
-        from sklearn.preprocessing import OneHotEncoder
+
         cat_pipe = pre.named_transformers_["cat"]
         ohe = cat_pipe.steps[-1][1]
         str_cols = [c for c in cfg.categorical if not _cat_is_int.get(c, False)]
         int_cols = [c for c in cfg.categorical if _cat_is_int.get(c, False)]
-        new_transformers = [(name, trans, cols) for name, trans, cols in pre.transformers_ if name != "cat"]
+        new_transformers = [
+            (name, trans, cols) for name, trans, cols in pre.transformers_ if name != "cat"
+        ]
         if str_cols:
             str_idx = [cfg.categorical.index(c) for c in str_cols]
             ohe_str = copy.deepcopy(ohe)
             ohe_str.categories_ = [ohe.categories_[i] for i in str_idx]
             ohe_str._n_features_outs = [len(ohe.categories_[i]) for i in str_idx]
-            imp_str = SimpleImputer(missing_values="", strategy="constant", fill_value="__missing__").fit(np.array([["x"] * len(str_cols)], dtype=object))
-            new_transformers.append(("cat_str", SkPipeline([("impute", imp_str), ("encode", ohe_str)]), str_cols))
+            imp_str = SimpleImputer(
+                missing_values="", strategy="constant", fill_value="__missing__"
+            ).fit(np.array([["x"] * len(str_cols)], dtype=object))
+            new_transformers.append(
+                ("cat_str", SkPipeline([("impute", imp_str), ("encode", ohe_str)]), str_cols)
+            )
         if int_cols:
             int_idx = [cfg.categorical.index(c) for c in int_cols]
             ohe_int = copy.deepcopy(ohe)
             ohe_int.categories_ = [ohe.categories_[i] for i in int_idx]
             ohe_int._n_features_outs = [len(ohe.categories_[i]) for i in int_idx]
-            imp_int = SimpleImputer(missing_values=-1, strategy="constant", fill_value=-1).fit(np.zeros((1, len(int_cols)), dtype=np.int64))
-            new_transformers.append(("cat_int", SkPipeline([("impute", imp_int), ("encode", ohe_int)]), int_cols))
+            imp_int = SimpleImputer(missing_values=-1, strategy="constant", fill_value=-1).fit(
+                np.zeros((1, len(int_cols)), dtype=np.int64)
+            )
+            new_transformers.append(
+                ("cat_int", SkPipeline([("impute", imp_int), ("encode", ohe_int)]), int_cols)
+            )
         pre.transformers_ = new_transformers
     if cfg.numeric:
         # (b) Les arbres de scikit-learn comparent des float32 à des seuils situés SUR des

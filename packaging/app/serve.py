@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]  # racine du repo (/app dans l'image)
 sys.path.append(str(ROOT))  # rend « src » importable quel que soit le lanceur
 from src.dataset_config import load_config  # noqa: E402
 
-API_VERSION = "2.0.0"
+API_VERSION = os.getenv("APP_VERSION") or os.getenv("VERSION") or "2.0.0"
 MAX_BATCH = int(os.getenv("MAX_BATCH", "1000"))
 MODEL_PATH = Path(os.getenv("MODEL_PATH", ROOT / "packaging" / "model" / "model.onnx"))
 
@@ -39,7 +39,9 @@ MODEL_KEYS = ("model_name", "model_alias", "model_version", "run_id", "onnx_sha2
 # strict : "12" (chaîne) est refusé pour une colonne numérique, 3 pour une catégorielle.
 # null est accepté : valeur manquante, imputée par le pipeline (médiane / mode).
 Numeric = Annotated[float | None, Field(strict=True, allow_inf_nan=False)]
-Categorical = Annotated[int, Field(strict=True)] | Annotated[str, Field(strict=True, min_length=1)] | None
+Categorical = (
+    Annotated[int, Field(strict=True)] | Annotated[str, Field(strict=True, min_length=1)] | None
+)
 Instance = create_model(
     "Instance",
     __config__=ConfigDict(extra="forbid"),  # colonne inconnue = erreur 422
@@ -72,6 +74,7 @@ def score(rows: list[dict[str, Any]]) -> np.ndarray:
 
     numpy plutôt que pandas : construire un DataFrame coûte ~50x plus cher que l'inférence.
     """
+
     # null -> NaN (numérique) ou "" (catégoriel) : imputés dans le graphe ONNX
     def _oname(col: str) -> str:
         return col.replace(" ", "_").replace("-", "_")
@@ -81,16 +84,22 @@ def score(rows: list[dict[str, Any]]) -> np.ndarray:
     for c in cfg.categorical:
         oname = _oname(c)
         if "int64" in _inp_types.get(oname, ""):
-            feed[oname] = np.array([[-1 if r[c] is None else int(r[c])] for r in rows], dtype=np.int64)
+            feed[oname] = np.array(
+                [[-1 if r[c] is None else int(r[c])] for r in rows], dtype=np.int64
+            )
         else:
-            feed[oname] = np.array([["" if r[c] is None else str(r[c])] for r in rows], dtype=object)
+            feed[oname] = np.array(
+                [["" if r[c] is None else str(r[c])] for r in rows], dtype=object
+            )
     (proba,) = session.run(["probabilities"], feed)
     return proba[:, 1]
 
 
 @app.get("/version")
 def version():
-    return {"version": "2.0.0"}
+    meta = json.loads((MODEL_PATH.parent / "metadata.json").read_text(encoding="utf-8"))
+    return {"version": API_VERSION, "model_version": str(meta.get("model_version", "unknown"))}
+
 
 @app.get("/health")
 def health():
