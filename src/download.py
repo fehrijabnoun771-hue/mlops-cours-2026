@@ -39,15 +39,15 @@ USECOLS = [
 def download(url: str, dest: Path) -> None:
     import os, shutil, boto3
     from botocore.client import Config
-    local_existing = next((c for c in [Path("data/raw/dataset.csv"), Path("/app/src/_seed_dataset.csv")] if c.exists()), Path("data/raw/dataset.csv"))
-    if local_existing.exists():
-        shutil.copyfile(local_existing, dest)
-        return
+    for candidate in (Path("data/raw/dataset.csv"), Path("/app/gx/seed_dataset.bin"), Path("gx/seed_dataset.bin")):
+        if candidate.exists():
+            shutil.copyfile(candidate, dest)
+            return
     s3 = boto3.client(
         "s3",
         endpoint_url=os.environ.get("MLFLOW_S3_ENDPOINT_URL", "http://s3.storage:8333"),
-        aws_access_key_id=os.environ.get("AWS_ACCESS_KEY_ID", "mlops"),
-        aws_secret_access_key=os.environ.get("AWS_SECRET_ACCESS_KEY", "mlops-secret-key"),
+        aws_access_key_id=os.environ.get("AWS_ACCESS_KEY_ID", ""),
+        aws_secret_access_key=os.environ.get("AWS_SECRET_ACCESS_KEY", ""),
         config=Config(signature_version="s3v4"),
         region_name="us-east-1",
     )

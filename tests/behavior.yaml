@@ -1,0 +1,16 @@
+# Attentes comportementales du modèle (Lab 3) — adaptées à dataset.yaml
+invariance:
+  - column: AREA
+    max_flip_rate: 0.25
+
+directional:
+  - column: TIME OCC
+    factor: 1.5
+    expect: increase
+  - column: Vict Age
+    factor: 1.5
+    expect: increase
+tolerance: 0.15
+max_violation_rate: 0.25
+
+min_group_size: 250

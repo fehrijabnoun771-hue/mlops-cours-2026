@@ -10,3 +10,14 @@ train:
   max_depth: 8
   learning_rate: 0.1
   random_state: 42
+
+# Lab 3 : détection de drift (src/detect_drift.py, pipelines KFP)
+drift:
+  ks_alpha: 0.05
+  psi_threshold: 0.25
+  drift_share: 0.1
+  simulation:
+    scale:
+      TIME OCC: 1.4
+    shift:
+      Vict Age: 400
