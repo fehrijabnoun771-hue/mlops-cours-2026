@@ -9,7 +9,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com
+    repoURL: git@github.com:fehrijabnoun771-hue/mlops-cours-2026.git
+
     targetRevision: main
     path: k8s/overlays/staging
   destination:
@@ -30,7 +31,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com
+    repoURL: git@github.com:fehrijabnoun771-hue/mlops-cours-2026.git
+
     targetRevision: main
     path: k8s/overlays/prod
   destination:
