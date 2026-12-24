@@ -1,0 +1,33 @@
+{
+  "dataset": "lapd-crime-clearance",
+  "model_name": "scoring-model",
+  "model_alias": "champion",
+  "model_version": "13",
+  "run_id": "7e3f60a965894919824c1218a1f930ca",
+  "target": "cleared",
+  "positive_class": "1",
+  "threshold": 0.613448,
+  "threshold_source": "param decision_threshold du run",
+  "features": {
+    "numeric": [
+      "TIME OCC",
+      "Vict Age",
+      "LAT",
+      "LON",
+      "report_delay_days",
+      "weapon_present"
+    ],
+    "categorical": [
+      "AREA",
+      "Rpt Dist No",
+      "Part 1-2",
+      "Crm Cd",
+      "Vict Sex",
+      "Vict Descent",
+      "Premis Cd"
+    ]
+  },
+  "onnx_opset": 17,
+  "onnx_sha256": "fa9d690dca99e3575732edc79761a457f8719eb42df4a01aafe627bf9e2e5398",
+  "exported_at": "2026-12-24T16:14:00+00:00"
+}
