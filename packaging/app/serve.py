@@ -127,7 +127,7 @@ if not prediction_log.handlers:
     prediction_log.propagate = False
 
 Numeric = Annotated[float | None, Field(strict=True, allow_inf_nan=False)]
-Categorical = Annotated[str | None, Field(strict=True, min_length=1)]
+Categorical = Annotated[str | int | None, Field()]
 Instance = create_model(
     "Instance",
     __config__=ConfigDict(extra="forbid"),
