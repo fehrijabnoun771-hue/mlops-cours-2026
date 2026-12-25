@@ -56,7 +56,7 @@ def validate_data(
     checks: Output[Metrics],
 ) -> None:
     """Gate : suite Great Expectations (python -m src.validate_data) ; un échec arrête le run."""
-    import json
+    import json  # noqa: PLC0415
     from pathlib import Path
 
     from pipelines.stage import run_stage
@@ -156,7 +156,7 @@ def evaluate_model(
     mlflow_uri: str,
 ) -> float:
     """Stage « evaluate » : python -m src.evaluate ; métriques dans l'UI KFP et MLflow."""
-    import json
+    import json  # noqa: PLC0415
     from pathlib import Path
 
     import pandas as pd
@@ -218,7 +218,7 @@ def detect_drift(
     fail_on_drift: bool,
 ) -> bool:
     """Gate : python -m src.detect_drift ; renvoie True si les données courantes dérivent."""
-    import json
+    import json  # noqa: PLC0415
     from pathlib import Path
 
     from pipelines.stage import run_stage
@@ -251,7 +251,7 @@ def validate_model(
     checks: Output[Metrics],
 ) -> None:
     """Gate : python -m src.validate_model (Evidently + tests comportementaux pytest)."""
-    import json
+    import json  # noqa: PLC0415
     from pathlib import Path
 
     from pipelines.stage import run_stage
