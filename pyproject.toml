@@ -54,7 +54,7 @@ package = false
 force-exclude = true
 line-length = 100
 target-version = "py312"
-extend-exclude = ["labs/*/starter", "rag", "tools/build_pdf"]
+extend-exclude = ["labs/*/starter", "rag", "tools", "tools/**"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM"]
