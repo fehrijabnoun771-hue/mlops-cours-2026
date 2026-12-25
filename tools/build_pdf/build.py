@@ -117,10 +117,18 @@ def register_fonts() -> None:
         pdfmetrics.registerFont(font)
         COVER[name] = set(font.face.charToGlyph)
     pdfmetrics.registerFontFamily(
-        "Sans", normal="Sans", bold="Sans-Bold", italic="Sans-Italic", boldItalic="Sans-BoldItalic"
+        "Sans",
+        normal="Sans",
+        bold="Sans-Bold",
+        italic="Sans-Italic",
+        boldItalic="Sans-BoldItalic",
     )
     pdfmetrics.registerFontFamily(
-        "Mono", normal="Mono", bold="Mono-Bold", italic="Mono-Oblique", boldItalic="Mono-Bold"
+        "Mono",
+        normal="Mono",
+        bold="Mono-Bold",
+        italic="Mono-Oblique",
+        boldItalic="Mono-Bold",
     )
     pdfmetrics.registerFontFamily(
         "Sym", normal="Sym", bold="Sym-Bold", italic="Sym", boldItalic="Sym-Bold"
@@ -232,22 +240,22 @@ _STYLE_CACHE: dict[tuple, ParagraphStyle] = {}
 
 
 def pstyle(**kw) -> ParagraphStyle:
-    base = dict(
-        fontName="Sans",
-        fontSize=10.5,
-        leading=14,
-        textColor=C["ink"],
-        alignment=TA_LEFT,
-        spaceBefore=0,
-        spaceAfter=0,
-        leftIndent=0,
-        rightIndent=0,
-        bulletIndent=0,
-        bulletFontName="Sans-Bold",
-        allowWidows=0,
-        allowOrphans=0,
-        splitLongWords=1,
-    )
+    base = {
+        "fontName": "Sans",
+        "fontSize": 10.5,
+        "leading": 14,
+        "textColor": C["ink"],
+        "alignment": TA_LEFT,
+        "spaceBefore": 0,
+        "spaceAfter": 0,
+        "leftIndent": 0,
+        "rightIndent": 0,
+        "bulletIndent": 0,
+        "bulletFontName": "Sans-Bold",
+        "allowWidows": 0,
+        "allowOrphans": 0,
+        "splitLongWords": 1,
+    }
     base.update(kw)
     key = tuple(sorted((k, str(v)) for k, v in base.items()))
     st = _STYLE_CACHE.get(key)
@@ -313,7 +321,14 @@ class OutlineState:
 class Anchored(Flowable):
     """Enveloppe un flowable « titre » : signet PDF + entrée du sommaire latéral."""
 
-    def __init__(self, inner: Flowable, key: str, title: str | None, level: int, outline: OutlineState):
+    def __init__(
+        self,
+        inner: Flowable,
+        key: str,
+        title: str | None,
+        level: int,
+        outline: OutlineState,
+    ):
         super().__init__()
         self.inner = inner
         self.key = key
@@ -322,7 +337,7 @@ class Anchored(Flowable):
         self.outline = outline
 
     def wrap(self, aw, ah):
-        w, h = self.inner.wrap(aw, ah)
+        _w, h = self.inner.wrap(aw, ah)
         self.width, self.height = aw, h
         return aw, h
 
@@ -352,7 +367,7 @@ class Indented(Flowable):
         self.inner, self.left, self.right = inner, left, right
 
     def wrap(self, aw, ah):
-        w, h = self.inner.wrap(max(aw - self.left - self.right, 20), ah)
+        _w, h = self.inner.wrap(max(aw - self.left - self.right, 20), ah)
         self.width, self.height = aw, h
         return aw, h
 
@@ -382,7 +397,9 @@ class KeepWithNext(CondPageBreak):
     Exige la place des titres du groupe + min(hauteur du bloc suivant, `min_after`).
     """
 
-    def __init__(self, group: list[Flowable], nxt: Flowable | None, min_after: float = 64):
+    def __init__(
+        self, group: list[Flowable], nxt: Flowable | None, min_after: float = 64
+    ):
         super().__init__(0)
         self.group, self.nxt, self.min_after = group, nxt, min_after
 
@@ -401,19 +418,35 @@ class KeepWithNext(CondPageBreak):
 class Box(Flowable):
     """Encadré (alerte, « Sortie attendue », citation) sécable sur plusieurs pages."""
 
-    def __init__(self, content, *, bg, bar=None, bar_w=3.0, border=None, pad=(9, 12, 9, 12),
-                 space_before=6, space_after=10):
+    def __init__(
+        self,
+        content,
+        *,
+        bg,
+        bar=None,
+        bar_w=3.0,
+        border=None,
+        pad=(9, 12, 9, 12),
+        space_before=6,
+        space_after=10,
+    ):
         super().__init__()
         self.content = list(content)
         self.bg, self.bar, self.bar_w, self.border = bg, bar, bar_w, border
         self.pt, self.pr, self.pb, self.pl = pad
         self.spaceBefore, self.spaceAfter = space_before, space_after
 
-    def _clone(self, content, first: bool, last: bool) -> "Box":
-        b = Box(content, bg=self.bg, bar=self.bar, bar_w=self.bar_w, border=self.border,
-                pad=(self.pt, self.pr, self.pb, self.pl),
-                space_before=self.spaceBefore if first else 0,
-                space_after=self.spaceAfter if last else 0)
+    def _clone(self, content, first: bool, last: bool) -> Box:
+        b = Box(
+            content,
+            bg=self.bg,
+            bar=self.bar,
+            bar_w=self.bar_w,
+            border=self.border,
+            pad=(self.pt, self.pr, self.pb, self.pl),
+            space_before=self.spaceBefore if first else 0,
+            space_after=self.spaceAfter if last else 0,
+        )
         return b
 
     def _inner_w(self, aw):
@@ -447,7 +480,7 @@ class Box(Flowable):
                 head.append(f)
                 used += gap + h
                 continue
-            rest = [x[0] for x in items[idx + 1:]]
+            rest = [x[0] for x in items[idx + 1 :]]
             parts = f.split(iw, avail - used - gap) if avail - used - gap > 24 else []
             if len(parts) >= 2:
                 head.append(parts[0])
@@ -490,7 +523,9 @@ class CodeBlock(Flowable):
 
     def __init__(self, lines, size: float | None = None, first=True, last=True):
         super().__init__()
-        self.lines = lines  # liste de lignes ; ligne = liste de (texte, police, couleur)
+        self.lines = (
+            lines  # liste de lignes ; ligne = liste de (texte, police, couleur)
+        )
         self.size = size
         self.first, self.last = first, last
         self.spaceBefore = 3 if first else 0
@@ -506,7 +541,9 @@ class CodeBlock(Flowable):
             longest = max((self._len(ln) for ln in self.lines), default=1) or 1
             size = inner / (longest * 0.6021)
             self.size = max(self.MIN_SIZE, min(self.MAX_SIZE, size))
-            if size < self.MIN_SIZE:  # on renonce à rétrécir : retour à la ligne à taille normale
+            if (
+                size < self.MIN_SIZE
+            ):  # on renonce à rétrécir : retour à la ligne à taille normale
                 self.size = self.MAX_SIZE
         cw = pdfmetrics.stringWidth("M", "Mono", self.size)
         cols = max(int(inner // cw), 20)
@@ -548,7 +585,7 @@ class CodeBlock(Flowable):
         return out
 
     def _visual(self, aw):
-        cols, leading, cw = self._metrics(aw)
+        cols, leading, _cw = self._metrics(aw)
         vis = [self._wrap_line(ln, cols) for ln in self.lines]
         return vis, leading
 
@@ -606,8 +643,10 @@ class StepBanner(Flowable):
     def __init__(self, num: str, total: str, title_markup: str, duration: str):
         super().__init__()
         self.label = f"ÉTAPE {num} / {total}"
-        self.title = Paragraph(title_markup, pstyle(fontName="Sans-Bold", fontSize=13, leading=16,
-                                                      textColor=C["navy"]))
+        self.title = Paragraph(
+            title_markup,
+            pstyle(fontName="Sans-Bold", fontSize=13, leading=16, textColor=C["navy"]),
+        )
         self.duration = duration
         self.spaceBefore, self.spaceAfter = 16, 10
 
@@ -658,8 +697,10 @@ class ModuleBanner(Flowable):
         if color is None:
             color = "teal" if num <= 3 else "amber_badge" if num <= 6 else "purple"
         self.color = C[color]
-        self.title = Paragraph(title_markup, pstyle(fontName="Sans-Bold", fontSize=18, leading=22,
-                                                      textColor=C["navy"]))
+        self.title = Paragraph(
+            title_markup,
+            pstyle(fontName="Sans-Bold", fontSize=18, leading=22, textColor=C["navy"]),
+        )
         self.spaceBefore, self.spaceAfter = 4, 8
 
     def wrap(self, aw, ah):
@@ -719,7 +760,7 @@ class LazyTable(Flowable):
 
     def wrap(self, aw, ah):
         t = self._get(aw)
-        w, h = t.wrap(aw, ah)
+        _w, h = t.wrap(aw, ah)
         self.width, self.height = aw, h
         return aw, h
 
@@ -758,18 +799,22 @@ class LazyTable(Flowable):
 class Ctx:
     left: float = TEXT_INSET  # retrait du texte
     right: float = TEXT_INSET
-    base: float = TEXT_INSET  # retrait du texte au niveau 0 du contexte (0 dans un encadré)
+    base: float = (
+        TEXT_INSET  # retrait du texte au niveau 0 du contexte (0 dans un encadré)
+    )
     size: float = 10.5
     leading: float = 14.0
     justify: bool = True
     in_box: bool = False
     para_after: float = 6.0
-    code_color: str | None = None  # couleur du code inline (None = bleu nuit ; clair sur fond foncé)
+    code_color: str | None = (
+        None  # couleur du code inline (None = bleu nuit ; clair sur fond foncé)
+    )
 
 
 STEP_RE = re.compile(r"^Étape\s+(\d+)\s*/\s*(\d+)\s*[—–-]\s*(.+?)\s*\(([^()]*)\)\s*$")
 MODULE_RE = re.compile(r"^Module\s+(\d+)\s*[—–:-]\s*(.+)$")
-ALERT_RE = re.compile(r"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$", re.S)
+ALERT_RE = re.compile(r"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$", re.DOTALL)
 ALERTS = {
     "NOTE": ("info_bg", "navy"),
     "TIP": ("step_bg", "teal"),
@@ -821,9 +866,11 @@ class Renderer:
                 else:
                     pos = 0
                     for m in _URL_RE.finditer(txt):
-                        out.append(run_markup(txt[pos:m.start()]))
+                        out.append(run_markup(txt[pos : m.start()]))
                         url = m.group(0)
-                        out.append(f'<a href="{esc(url)}" color="{HEX["teal_dark"]}">{run_markup(url)}</a>')
+                        out.append(
+                            f'<a href="{esc(url)}" color="{HEX["teal_dark"]}">{run_markup(url)}</a>'
+                        )
                         pos = m.end()
                     out.append(run_markup(txt[pos:]))
             elif t == "softbreak":
@@ -832,11 +879,15 @@ class Renderer:
                 out.append("<br/>")
             elif t == "code_inline":
                 code = n.content
-                if len(code) <= 24:  # court : insécable (« decision_threshold = 0.3 » d'un bloc)
+                if (
+                    len(code) <= 24
+                ):  # court : insécable (« decision_threshold = 0.3 » d'un bloc)
                     code = code.replace(" ", "\u00a0")
                 color = ctx.code_color or HEX["navy"]
-                out.append(f'<font name="Mono" size="{code_size}" color="{color}">'
-                           f'{run_markup(code, "Mono")}</font>')
+                out.append(
+                    f'<font name="Mono" size="{code_size}" color="{color}">'
+                    f"{run_markup(code, 'Mono')}</font>"
+                )
             elif t == "strong":
                 out.append(f"<b>{self.inline(n.children, ctx, in_link)}</b>")
             elif t == "em":
@@ -850,14 +901,20 @@ class Renderer:
                     slug = slugify(href[1:])
                     href = "#" + slug if slug in self.anchors else ""
                 elif not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", href):
-                    href = ""  # lien relatif (fichier du repo) : pas de cible dans le PDF
+                    href = (
+                        ""  # lien relatif (fichier du repo) : pas de cible dans le PDF
+                    )
                 if href:
-                    out.append(f'<a href="{esc(href)}" color="{HEX["teal_dark"]}">{inner}</a>')
+                    out.append(
+                        f'<a href="{esc(href)}" color="{HEX["teal_dark"]}">{inner}</a>'
+                    )
                 else:
                     out.append(f'<font color="{HEX["teal_dark"]}">{inner}</font>')
             elif t == "image":
                 out.append(f"<i>[{run_markup(plain_text(n))}]</i>")
-            elif t == "html_inline":  # balise brute : affichée telle quelle (sauf commentaire)
+            elif (
+                t == "html_inline"
+            ):  # balise brute : affichée telle quelle (sauf commentaire)
                 if not n.content.startswith("<!--"):
                     out.append(run_markup(n.content))
             else:  # nœud inconnu : texte brut
@@ -866,13 +923,20 @@ class Renderer:
 
     # ---------------------------------------------------------------- helpers
     def para_style(self, ctx: Ctx, **kw) -> ParagraphStyle:
-        args = dict(fontSize=ctx.size, leading=ctx.leading, leftIndent=ctx.left,
-                    rightIndent=ctx.right, alignment=TA_JUSTIFY if ctx.justify else TA_LEFT,
-                    spaceAfter=ctx.para_after)
+        args = {
+            "fontSize": ctx.size,
+            "leading": ctx.leading,
+            "leftIndent": ctx.left,
+            "rightIndent": ctx.right,
+            "alignment": TA_JUSTIFY if ctx.justify else TA_LEFT,
+            "spaceAfter": ctx.para_after,
+        }
         args.update(kw)
         return pstyle(**args)
 
-    def heading(self, markup: str, title: str, level: int, style: ParagraphStyle) -> Flowable:
+    def heading(
+        self, markup: str, title: str, level: int, style: ParagraphStyle
+    ) -> Flowable:
         p = Paragraph(markup, style)
         key = self.outline.unique(slugify(title))
         if self.single_h1:
@@ -894,8 +958,9 @@ class Renderer:
             if t == "heading":
                 self.after_banner = False
                 level = int(n.tag[1])
-                consumed = self.heading_block(n, level, nodes[i + 1] if i + 1 < len(nodes) else None,
-                                              ctx, out)
+                consumed = self.heading_block(
+                    n, level, nodes[i + 1] if i + 1 < len(nodes) else None, ctx, out
+                )
                 i += consumed
                 continue
             after_banner, self.after_banner = self.after_banner, False
@@ -912,17 +977,33 @@ class Renderer:
             elif t == "blockquote":
                 extra = []
                 nxt = nodes[i + 1] if i + 1 < len(nodes) else None
-                if nxt is not None and nxt.type in ("fence", "code_block") and _is_bare_sortie(n):
-                    extra = [nxt]  # « > **Sortie attendue :** » suivi d'un bloc de code : on l'intègre
+                if (
+                    nxt is not None
+                    and nxt.type in ("fence", "code_block")
+                    and _is_bare_sortie(n)
+                ):
+                    extra = [
+                        nxt
+                    ]  # « > **Sortie attendue :** » suivi d'un bloc de code : on l'intègre
                     i += 1
-                out.append(indented(self.blockquote(n, ctx, extra), ctx.left - ctx.base, 0))
+                out.append(
+                    indented(self.blockquote(n, ctx, extra), ctx.left - ctx.base, 0)
+                )
             elif t in ("fence", "code_block"):
-                out.append(indented(self.code(n.content, (n.info or "").strip()), ctx.left, ctx.right))
+                out.append(
+                    indented(
+                        self.code(n.content, (n.info or "").strip()),
+                        ctx.left,
+                        ctx.right,
+                    )
+                )
             elif t == "table":
                 out.append(indented(self.table(n, ctx), ctx.left - ctx.base, 0))
             elif t == "hr":
                 out.append(indented(HRule(), ctx.left, ctx.right))
-            elif t == "html_block":  # HTML brut (hors convention) : commentaires ignorés, le reste en texte
+            elif (
+                t == "html_block"
+            ):  # HTML brut (hors convention) : commentaires ignorés, le reste en texte
                 if not n.content.lstrip().startswith("<!--"):
                     out.append(Paragraph(run_markup(n.content), self.para_style(ctx)))
             i += 1
@@ -938,7 +1019,9 @@ class Renderer:
         para = SmartPara(markup, self.para_style(ctx))
         text = plain_text(inline).rstrip()
         if text.endswith(":") and len(text) < 400:
-            para.keep_with_next = True  # « Créez le fichier … : » reste avec le bloc annoncé
+            para.keep_with_next = (
+                True  # « Créez le fichier … : » reste avec le bloc annoncé
+            )
         return [para]
 
     def heading_block(self, n, level, nxt, ctx: Ctx, out: list) -> int:
@@ -954,20 +1037,50 @@ class Renderer:
                 out.append(PageBreak())
             m = MODULE_RE.match(title)
             if is_syllabus and m:
-                banner = ModuleBanner(int(m.group(1)), self.inline_text_markup(m.group(2), inline, ctx))
+                banner = ModuleBanner(
+                    int(m.group(1)), self.inline_text_markup(m.group(2), inline, ctx)
+                )
                 out.append(self._anchor(banner, title, 0))
                 self.after_banner = True
             else:
-                out.append(self.heading(markup, title, 1, pstyle(
-                    fontName="Sans-Bold", fontSize=28, leading=32, textColor=C["navy"],
-                    leftIndent=TEXT_INSET, rightIndent=TEXT_INSET, spaceAfter=2)))
+                out.append(
+                    self.heading(
+                        markup,
+                        title,
+                        1,
+                        pstyle(
+                            fontName="Sans-Bold",
+                            fontSize=28,
+                            leading=32,
+                            textColor=C["navy"],
+                            leftIndent=TEXT_INSET,
+                            rightIndent=TEXT_INSET,
+                            spaceAfter=2,
+                        ),
+                    )
+                )
             # sous-titre : paragraphe entièrement en italique juste après le titre
             if nxt is not None and nxt.type == "paragraph" and nxt.children:
-                kids = [k for k in nxt.children[0].children if not (k.type == "text" and not k.content)]
+                kids = [
+                    k
+                    for k in nxt.children[0].children
+                    if not (k.type == "text" and not k.content)
+                ]
                 if len(kids) == 1 and kids[0].type == "em":
-                    out.append(Paragraph(self.inline(kids[0].children, ctx), pstyle(
-                        fontName="Sans-Italic", fontSize=12, leading=15, textColor=C["muted"],
-                        leftIndent=TEXT_INSET, rightIndent=TEXT_INSET, spaceAfter=12)))
+                    out.append(
+                        Paragraph(
+                            self.inline(kids[0].children, ctx),
+                            pstyle(
+                                fontName="Sans-Italic",
+                                fontSize=12,
+                                leading=15,
+                                textColor=C["muted"],
+                                leftIndent=TEXT_INSET,
+                                rightIndent=TEXT_INSET,
+                                spaceAfter=12,
+                            ),
+                        )
+                    )
                     out[-1].keep_with_next = True
                     consumed = 2
             return consumed
@@ -980,14 +1093,22 @@ class Renderer:
                 # balisage du titre seul (sans « Étape N/T — » ni la durée)
                 tmark = self.inline_text_markup(ttl, inline, ctx)
                 banner = StepBanner(num, total, tmark, dur)
-                out.append(self._anchor(banner, f"Étape {num}/{total} — {ttl}", 0 if self.single_h1 else 1,
-                                        key_source=title))
+                out.append(
+                    self._anchor(
+                        banner,
+                        f"Étape {num}/{total} — {ttl}",
+                        0 if self.single_h1 else 1,
+                        key_source=title,
+                    )
+                )
                 return 1
             m = MODULE_RE.match(title)
             if is_syllabus and m:
                 if out:
                     out.append(CondPageBreak(FRAME_TOP - FRAME_BOTTOM - 8))
-                banner = ModuleBanner(int(m.group(1)), self.inline_text_markup(m.group(2), inline, ctx))
+                banner = ModuleBanner(
+                    int(m.group(1)), self.inline_text_markup(m.group(2), inline, ctx)
+                )
                 out.append(self._anchor(banner, title, 1))
                 self.after_banner = True
                 return 1
@@ -999,26 +1120,84 @@ class Renderer:
                 elif not self.after_steps:
                     out.append(CondPageBreak((FRAME_TOP - FRAME_BOTTOM) * 0.33))
                 self.after_steps = True
-                out.append(self.heading(markup, title, 2, pstyle(
-                    fontName="Sans-Bold", fontSize=22, leading=26, textColor=C["navy"],
-                    leftIndent=TEXT_INSET, rightIndent=TEXT_INSET, spaceBefore=14, spaceAfter=8)))
+                out.append(
+                    self.heading(
+                        markup,
+                        title,
+                        2,
+                        pstyle(
+                            fontName="Sans-Bold",
+                            fontSize=22,
+                            leading=26,
+                            textColor=C["navy"],
+                            leftIndent=TEXT_INSET,
+                            rightIndent=TEXT_INSET,
+                            spaceBefore=14,
+                            spaceAfter=8,
+                        ),
+                    )
+                )
                 return 1
-            out.append(self.heading(markup, title, 2, pstyle(
-                fontName="Sans-Bold", fontSize=15, leading=18, textColor=C["navy"],
-                leftIndent=ctx.left, rightIndent=ctx.right, spaceBefore=14, spaceAfter=6)))
+            out.append(
+                self.heading(
+                    markup,
+                    title,
+                    2,
+                    pstyle(
+                        fontName="Sans-Bold",
+                        fontSize=15,
+                        leading=18,
+                        textColor=C["navy"],
+                        leftIndent=ctx.left,
+                        rightIndent=ctx.right,
+                        spaceBefore=14,
+                        spaceAfter=6,
+                    ),
+                )
+            )
             return 1
 
         if level == 3:
-            out.append(self.heading(markup, title, 3, pstyle(
-                fontName="Sans-Bold", fontSize=12, leading=15, textColor=C["teal"],
-                leftIndent=ctx.left, rightIndent=ctx.right, spaceBefore=11, spaceAfter=4)))
+            out.append(
+                self.heading(
+                    markup,
+                    title,
+                    3,
+                    pstyle(
+                        fontName="Sans-Bold",
+                        fontSize=12,
+                        leading=15,
+                        textColor=C["teal"],
+                        leftIndent=ctx.left,
+                        rightIndent=ctx.right,
+                        spaceBefore=11,
+                        spaceAfter=4,
+                    ),
+                )
+            )
             return 1
-        out.append(self.heading(markup, title, 4, pstyle(
-            fontName="Sans-Bold", fontSize=10.5, leading=14, textColor=C["navy"],
-            leftIndent=ctx.left, rightIndent=ctx.right, spaceBefore=8, spaceAfter=3)))
+        out.append(
+            self.heading(
+                markup,
+                title,
+                4,
+                pstyle(
+                    fontName="Sans-Bold",
+                    fontSize=10.5,
+                    leading=14,
+                    textColor=C["navy"],
+                    leftIndent=ctx.left,
+                    rightIndent=ctx.right,
+                    spaceBefore=8,
+                    spaceAfter=3,
+                ),
+            )
+        )
         return 1
 
-    def _anchor(self, banner: Flowable, title: str, level: int, key_source: str | None = None) -> Flowable:
+    def _anchor(
+        self, banner: Flowable, title: str, level: int, key_source: str | None = None
+    ) -> Flowable:
         key = self.outline.unique(slugify(key_source or title))
         f = Anchored(banner, key, title, level, self.outline)
         f.keep_with_next = True
@@ -1048,11 +1227,15 @@ class Renderer:
                 if lo == a and hi == b:
                     parts.append(self.inline([c], ctx))
                 else:
-                    parts.append(run_markup(txt[lo - a:hi - a], "Mono"))
+                    parts.append(run_markup(txt[lo - a : hi - a], "Mono"))
             elif c.type == "text":
-                parts.append(run_markup(french_spaces(txt[lo - a:hi - a])))
+                parts.append(run_markup(french_spaces(txt[lo - a : hi - a])))
             else:
-                parts.append(self.inline([c], ctx) if (lo == a and hi == b) else run_markup(txt[lo - a:hi - a]))
+                parts.append(
+                    self.inline([c], ctx)
+                    if (lo == a and hi == b)
+                    else run_markup(txt[lo - a : hi - a])
+                )
         return "".join(parts)
 
     # ---------------------------------------------------------------- listes
@@ -1077,19 +1260,30 @@ class Renderer:
                     m = re.match(r"^\[([ xX])\]\s+", children[0].content)
                     if m:  # liste de tâches GFM
                         box = "\u2611" if m.group(1).lower() == "x" else "\u2610"
-                        bullet = f'<bullet face="Sym" color="{HEX["navy"]}">{box}</bullet>'
+                        bullet = (
+                            f'<bullet face="Sym" color="{HEX["navy"]}">{box}</bullet>'
+                        )
                         children = list(children)
-                        rest_txt = children[0].content[m.end():]
-                        markup = run_markup(french_spaces(rest_txt)) + self.inline(children[1:], ctx)
+                        rest_txt = children[0].content[m.end() :]
+                        markup = run_markup(french_spaces(rest_txt)) + self.inline(
+                            children[1:], ctx
+                        )
                         children = None
                 if children is not None:
                     markup = self.inline(children, ctx)
-                st = self.para_style(sub, bulletIndent=ctx.left, alignment=TA_LEFT,
-                                     spaceAfter=3, bulletFontSize=ctx.size)
+                st = self.para_style(
+                    sub,
+                    bulletIndent=ctx.left,
+                    alignment=TA_LEFT,
+                    spaceAfter=3,
+                    bulletFontSize=ctx.size,
+                )
                 first_flow.append(Paragraph(bullet + markup, st))
                 kids = kids[1:]
             else:
-                st = self.para_style(sub, bulletIndent=ctx.left, alignment=TA_LEFT, spaceAfter=3)
+                st = self.para_style(
+                    sub, bulletIndent=ctx.left, alignment=TA_LEFT, spaceAfter=3
+                )
                 first_flow.append(Paragraph(bullet + "\u00a0", st))
             out.extend(first_flow)
             if kids:
@@ -1098,16 +1292,33 @@ class Renderer:
         if out:
             last = out[-1]
             if isinstance(last, Paragraph):
-                last.style = pstyle(**{**_style_kwargs(last.style), "spaceAfter": max(ctx.para_after, 5)})
+                last.style = pstyle(
+                    **{
+                        **_style_kwargs(last.style),
+                        "spaceAfter": max(ctx.para_after, 5),
+                    }
+                )
         return out
 
     # ---------------------------------------------------------------- encadrés
     def blockquote(self, n, ctx: Ctx, extra=()) -> Flowable:
         kids = list(n.children) + list(extra)
-        box_ctx = Ctx(left=0, right=0, base=0, size=10, leading=13.5, justify=True, in_box=True,
-                      para_after=5)
+        box_ctx = Ctx(
+            left=0,
+            right=0,
+            base=0,
+            size=10,
+            leading=13.5,
+            justify=True,
+            in_box=True,
+            para_after=5,
+        )
         first = kids[0] if kids else None
-        first_inl = first.children[0] if first is not None and first.type == "paragraph" else None
+        first_inl = (
+            first.children[0]
+            if first is not None and first.type == "paragraph"
+            else None
+        )
         children = list(first_inl.children) if first_inl is not None else []
 
         # Alerte GitHub : > [!TYPE] puis **Titre** sur la ligne suivante
@@ -1122,37 +1333,80 @@ class Renderer:
                 rest = _strip_leading_breaks(rest)
                 if not trailing and rest and rest[0].type == "strong":
                     title = self.inline(rest[0].children, box_ctx)
-                    content.append(Paragraph(title, pstyle(fontName="Sans-Bold", fontSize=11, leading=14,
-                                                           textColor=C["navy"], spaceAfter=3)))
+                    content.append(
+                        Paragraph(
+                            title,
+                            pstyle(
+                                fontName="Sans-Bold",
+                                fontSize=11,
+                                leading=14,
+                                textColor=C["navy"],
+                                spaceAfter=3,
+                            ),
+                        )
+                    )
                     rest = _strip_leading_breaks(rest[1:])
-                body = (run_markup(french_spaces(trailing)) + " " if trailing else "") + self.inline(rest, box_ctx)
+                body = (
+                    run_markup(french_spaces(trailing)) + " " if trailing else ""
+                ) + self.inline(rest, box_ctx)
                 if body.strip():
                     content.append(SmartPara(body, self.para_style(box_ctx)))
                 content.extend(self.blocks(kids[1:], box_ctx))
-                return Box(content, bg=C[bg], bar=C[bar], bar_w=3, border=C["rule"], pad=(9, 12, 9, 12))
+                return Box(
+                    content,
+                    bg=C[bg],
+                    bar=C[bar],
+                    bar_w=3,
+                    border=C["rule"],
+                    pad=(9, 12, 9, 12),
+                )
 
         # « Sortie attendue : … »
-        if children and children[0].type == "strong" or (
-            len(children) > 1 and children[0].type == "text" and not children[0].content
-            and children[1].type == "strong"
+        if (
+            children
+            and children[0].type == "strong"
+            or (
+                len(children) > 1
+                and children[0].type == "text"
+                and not children[0].content
+                and children[1].type == "strong"
+            )
         ):
             strong = children[0] if children[0].type == "strong" else children[1]
             label = plain_text(strong).strip()
             if label.lower().startswith("sortie attendue"):
-                s_ctx = replace(box_ctx, size=9.5, leading=12.5, para_after=4, justify=False)
+                s_ctx = replace(
+                    box_ctx, size=9.5, leading=12.5, para_after=4, justify=False
+                )
                 idx = children.index(strong)
-                body = self.inline(children[idx + 1:], s_ctx)
-                lab = (f'<font name="Sans-Bold" color="{HEX["green"]}">'
-                       f'{run_markup(french_spaces(label))}</font>')
+                body = self.inline(children[idx + 1 :], s_ctx)
+                lab = (
+                    f'<font name="Sans-Bold" color="{HEX["green"]}">'
+                    f"{run_markup(french_spaces(label))}</font>"
+                )
                 content = [Paragraph(lab + body, self.para_style(s_ctx))]
                 content.extend(self.blocks(kids[1:], s_ctx))
-                return Box(content, bg=C["sortie_bg"], bar=C["green"], bar_w=2, border=None,
-                           pad=(6, 10, 6, 14), space_before=2, space_after=10)
+                return Box(
+                    content,
+                    bg=C["sortie_bg"],
+                    bar=C["green"],
+                    bar_w=2,
+                    border=None,
+                    pad=(6, 10, 6, 14),
+                    space_before=2,
+                    space_after=10,
+                )
 
         # citation simple
         content = self.blocks(kids, box_ctx)
-        return Box(content, bg=C["quote_bg"], bar=C["code_border"], bar_w=3, border=None,
-                   pad=(8, 12, 8, 12))
+        return Box(
+            content,
+            bg=C["quote_bg"],
+            bar=C["code_border"],
+            bar_w=3,
+            border=None,
+            pad=(8, 12, 8, 12),
+        )
 
     # ---------------------------------------------------------------- code
     def code(self, text: str, lang: str) -> CodeBlock:
@@ -1161,9 +1415,18 @@ class Renderer:
         lang = (lang.split() or [""])[0].lower()
         lexer = None
         if lang and lang not in ("text", "txt", "plain", "output", "console-output"):
-            alias = {"sh": "bash", "shell": "bash", "zsh": "bash", "yml": "yaml", "docker": "docker",
-                     "dockerfile": "docker", "py": "python", "make": "make", "makefile": "make",
-                     "jinja": "jinja"}.get(lang, lang)
+            alias = {
+                "sh": "bash",
+                "shell": "bash",
+                "zsh": "bash",
+                "yml": "yaml",
+                "docker": "docker",
+                "dockerfile": "docker",
+                "py": "python",
+                "make": "make",
+                "makefile": "make",
+                "jinja": "jinja",
+            }.get(lang, lang)
             try:
                 lexer = get_lexer_by_name(alias, stripnl=False, ensurenl=False)
             except ClassNotFound:
@@ -1192,13 +1455,24 @@ class Renderer:
         rows = [list(tr.children) for sec in n.children for tr in sec.children]
         if len(rows) != 2 or len(rows[0]) != len(rows[1]):
             return None
-        cctx = Ctx(left=0, right=0, base=0, size=9, leading=12, justify=False, in_box=True, para_after=0)
+        cctx = Ctx(
+            left=0,
+            right=0,
+            base=0,
+            size=9,
+            leading=12,
+            justify=False,
+            in_box=True,
+            para_after=0,
+        )
         cells, nat = [], []
         for h, v in zip(rows[0], rows[1], strict=True):
             lab = self.inline(h.children[0].children, cctx) if h.children else ""
             val = self.inline(v.children[0].children, cctx) if v.children else ""
-            p = Paragraph(f'<font color="{HEX["muted"]}">{lab}</font><br/><b>{val}</b>',
-                          pstyle(fontSize=9, leading=12))
+            p = Paragraph(
+                f'<font color="{HEX["muted"]}">{lab}</font><br/><b>{val}</b>',
+                pstyle(fontSize=9, leading=12),
+            )
             p.wrap(10_000, 10_000)
             nat.append(max(p.getActualLineWidths0() or [0]) + 21)
             cells.append(p)
@@ -1210,16 +1484,20 @@ class Renderer:
                 extra = aw - sum(widths)
                 widths = [w + extra / len(widths) for w in widths]
             t = Table([cells], colWidths=widths, hAlign="LEFT")
-            t.setStyle(TableStyle([
-                ("FONT", (0, 0), (-1, -1), "Sans", 9),
-                ("BACKGROUND", (0, 0), (-1, -1), C["step_bg"]),
-                ("LINEAFTER", (0, 0), (-2, -1), 0.4, C["rule"]),
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 10),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-                ("TOPPADDING", (0, 0), (-1, -1), 7),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
-            ]))
+            t.setStyle(
+                TableStyle(
+                    [
+                        ("FONT", (0, 0), (-1, -1), "Sans", 9),
+                        ("BACKGROUND", (0, 0), (-1, -1), C["step_bg"]),
+                        ("LINEAFTER", (0, 0), (-2, -1), 0.4, C["rule"]),
+                        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                        ("LEFTPADDING", (0, 0), (-1, -1), 10),
+                        ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+                        ("TOPPADDING", (0, 0), (-1, -1), 7),
+                        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+                    ]
+                )
+            )
             return t
 
         lt = LazyTable(build)
@@ -1249,9 +1527,16 @@ class Renderer:
         for j in range(ncols):
             vals = [cell_plain(r[j]) for r in body_rows if j < len(r)]
             hdr = cell_plain(header[j])
-            is_num = bool(vals) and (hdr in ("#", "N°", "No", "n°") or all(re.fullmatch(r"\d{1,3}", v) for v in vals))
+            is_num = bool(vals) and (
+                hdr in ("#", "N°", "No", "n°")
+                or all(re.fullmatch(r"\d{1,3}", v) for v in vals)
+            )
             num_col.append(is_num and all(len(v) <= 3 for v in vals))
-            center_col.append(bool(vals) and all(CENTER_CELL_RE.match(v) for v in vals) and len(hdr) <= 16)
+            center_col.append(
+                bool(vals)
+                and all(CENTER_CELL_RE.match(v) for v in vals)
+                and len(hdr) <= 16
+            )
 
         def build(aw):
             fs = 9.5
@@ -1260,19 +1545,34 @@ class Renderer:
             if ncols >= 7:
                 fs = 8.0
             for _attempt in range(3):
-                result = self._build_table(header, body_rows, aligns, num_col, center_col, aw, fs)
+                result = self._build_table(
+                    header, body_rows, aligns, num_col, center_col, aw, fs
+                )
                 if result is not None:
                     return result
                 fs -= 0.75
-            return self._build_table(header, body_rows, aligns, num_col, center_col, aw, fs, force=True)
+            return self._build_table(
+                header, body_rows, aligns, num_col, center_col, aw, fs, force=True
+            )
 
         return LazyTable(build)
 
-    def _build_table(self, header, body_rows, aligns, num_col, center_col, aw, fs, force=False):
+    def _build_table(
+        self, header, body_rows, aligns, num_col, center_col, aw, fs, force=False
+    ):
         ncols = len(header)
         lead = round(fs * 1.28, 2)
         pad_x, pad_y = (6 if fs < 9 else 7), 4.5
-        cctx = Ctx(left=0, right=0, base=0, size=fs, leading=lead, justify=False, in_box=True, para_after=0)
+        cctx = Ctx(
+            left=0,
+            right=0,
+            base=0,
+            size=fs,
+            leading=lead,
+            justify=False,
+            in_box=True,
+            para_after=0,
+        )
         # en-tête sur fond bleu nuit : code inline en clair (sinon invisible)
         hctx = dataclasses.replace(cctx, code_color="#CFE0F5")
 
@@ -1292,13 +1592,27 @@ class Renderer:
             for j in range(ncols):
                 c = row[j] if j < len(row) else None
                 ictx = hctx if ri == 0 else cctx
-                markup = self.inline(c.children[0].children, ictx) if c is not None and c.children else ""
+                markup = (
+                    self.inline(c.children[0].children, ictx)
+                    if c is not None and c.children
+                    else ""
+                )
                 if ri == 0:
-                    st = pstyle(fontName="Sans-Bold", fontSize=fs, leading=lead, textColor=colors.white,
-                                alignment=align_for(j))
+                    st = pstyle(
+                        fontName="Sans-Bold",
+                        fontSize=fs,
+                        leading=lead,
+                        textColor=colors.white,
+                        alignment=align_for(j),
+                    )
                 elif num_col[j]:
-                    st = pstyle(fontName="Sans-Bold", fontSize=fs, leading=lead, textColor=C["teal"],
-                                alignment=TA_CENTER)
+                    st = pstyle(
+                        fontName="Sans-Bold",
+                        fontSize=fs,
+                        leading=lead,
+                        textColor=C["teal"],
+                        alignment=TA_CENTER,
+                    )
                 else:
                     st = pstyle(fontSize=fs, leading=lead, alignment=align_for(j))
                 p = Paragraph(markup or "", st)
@@ -1325,7 +1639,13 @@ class Renderer:
             widths = _waterfill(aw, mins, nat, area)
 
         style = [
-            ("FONT", (0, 0), (-1, -1), "Sans", fs),  # police par défaut des cellules (sinon Helvetica)
+            (
+                "FONT",
+                (0, 0),
+                (-1, -1),
+                "Sans",
+                fs,
+            ),  # police par défaut des cellules (sinon Helvetica)
             ("BACKGROUND", (0, 0), (-1, 0), C["navy"]),
             ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, C["zebra"]]),
             ("GRID", (0, 0), (-1, -1), 0.5, C["rule"]),
@@ -1343,7 +1663,9 @@ class Renderer:
         return t
 
 
-def _waterfill(aw: float, mins: list[float], nat: list[float], area: list[float]) -> list[float]:
+def _waterfill(
+    aw: float, mins: list[float], nat: list[float], area: list[float]
+) -> list[float]:
     """Largeurs de colonnes proportionnelles à la quantité de texte de chaque colonne.
 
     Bornes : au moins la largeur minimale (mot le plus long), au plus la largeur naturelle
@@ -1388,10 +1710,17 @@ def _waterfill(aw: float, mins: list[float], nat: list[float], area: list[float]
 
 def _is_bare_sortie(n) -> bool:
     """Blockquote réduit à « **Sortie attendue :** » (le contenu suit dans un bloc de code)."""
-    if len(n.children) != 1 or n.children[0].type != "paragraph" or not n.children[0].children:
+    if (
+        len(n.children) != 1
+        or n.children[0].type != "paragraph"
+        or not n.children[0].children
+    ):
         return False
     text = plain_text(n.children[0].children[0]).strip()
-    return text.lower().startswith("sortie attendue") and len(text) <= len("sortie attendue :") + 2
+    return (
+        text.lower().startswith("sortie attendue")
+        and len(text) <= len("sortie attendue :") + 2
+    )
 
 
 def cell_plain_first(row) -> str:
@@ -1402,14 +1731,29 @@ def cell_plain_first(row) -> str:
 
 def _strip_leading_breaks(nodes):
     nodes = list(nodes)
-    while nodes and (nodes[0].type in ("softbreak", "hardbreak") or (nodes[0].type == "text" and not nodes[0].content.strip())):
+    while nodes and (
+        nodes[0].type in ("softbreak", "hardbreak")
+        or (nodes[0].type == "text" and not nodes[0].content.strip())
+    ):
         nodes = nodes[1:]
     return nodes
 
 
 def _style_kwargs(st: ParagraphStyle) -> dict:
-    keys = ("fontName", "fontSize", "leading", "textColor", "alignment", "spaceBefore", "spaceAfter",
-            "leftIndent", "rightIndent", "bulletIndent", "bulletFontName", "bulletFontSize")
+    keys = (
+        "fontName",
+        "fontSize",
+        "leading",
+        "textColor",
+        "alignment",
+        "spaceBefore",
+        "spaceAfter",
+        "leftIndent",
+        "rightIndent",
+        "bulletIndent",
+        "bulletFontName",
+        "bulletFontSize",
+    )
     return {k: getattr(st, k) for k in keys}
 
 
@@ -1445,11 +1789,17 @@ def protect_headings(story: list[Flowable]) -> list[Flowable]:
                 j += 1
             nxt = None
             k = j
-            while k < len(story) and isinstance(story[k], (CondPageBreak, PageBreak, Spacer)):
+            while k < len(story) and isinstance(
+                story[k], (CondPageBreak, PageBreak, Spacer)
+            ):
                 k += 1
             if k < len(story) and k == j:
                 nxt = story[k]
-            min_after = 90 if any(isinstance(getattr(g, "inner", None), StepBanner) for g in group) else 64
+            min_after = (
+                90
+                if any(isinstance(getattr(g, "inner", None), StepBanner) for g in group)
+                else 64
+            )
             out.append(KeepWithNext(group, nxt, min_after))
             out.extend(group)
             i = j
@@ -1483,14 +1833,13 @@ class DocMeta:
 
 def load_markdown(path: Path) -> tuple[dict, str]:
     text = path.read_text(encoding="utf-8")
-    if text.startswith("﻿"):
-        text = text[1:]
+    text = text.removeprefix("﻿")
     fm: dict = {}
     if text.startswith("---"):
-        m = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
+        m = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.DOTALL)
         if m:
             fm = yaml.safe_load(m.group(1)) or {}
-            text = text[m.end():]
+            text = text[m.end() :]
     return fm, text
 
 
@@ -1499,23 +1848,38 @@ def build_meta(fm: dict, body: str, path: Path) -> DocMeta:
     title = str(fm.get("title", path.stem))
     subtitle = str(fm.get("subtitle", ""))
     if doc_type == "syllabus":
-        fields = [tuple(map(str, f)) if isinstance(f, (list, tuple)) else
-                  (str(f.get("label", "")), str(f.get("value", ""))) for f in fm.get("cover_fields", [])]
+        fields = [
+            tuple(map(str, f))
+            if isinstance(f, (list, tuple))
+            else (str(f.get("label", "")), str(f.get("value", "")))
+            for f in fm.get("cover_fields", [])
+        ]
         running = str(fm.get("running_title", f"Cours MLOps — {title}"))
         return DocMeta(
-            doc_type=doc_type, title=title, subtitle=subtitle,
-            kicker=str(fm.get("cover_kicker", "COURS MLOps")), fields=fields,
+            doc_type=doc_type,
+            title=title,
+            subtitle=subtitle,
+            kicker=str(fm.get("cover_kicker", "COURS MLOps")),
+            fields=fields,
             header=running,
-            footer_left=str(fm.get("footer_left", "Cycle Ingénieur Informatique — 36h")),
-            cover_footer_title=str(fm.get("cover_footer_title", "Document maître du cours")),
+            footer_left=str(
+                fm.get("footer_left", "Cycle Ingénieur Informatique — 36h")
+            ),
+            cover_footer_title=str(
+                fm.get("cover_footer_title", "Document maître du cours")
+            ),
             cover_footer_text=str(fm.get("cover_footer_text", "")),
-            pdf_title=running, pdf_subject=subtitle or title,
-            keywords="MLOps, syllabus", top_bar=True, title_size=48, out_name="MLOps_Syllabus.pdf",
+            pdf_title=running,
+            pdf_subject=subtitle or title,
+            keywords="MLOps, syllabus",
+            top_bar=True,
+            title_size=48,
+            out_name="MLOps_Syllabus.pdf",
         )
     module = fm.get("module")
     lab = fm.get("lab", module)
     running = str(fm.get("running_title", title))
-    h1 = re.search(r"^#\s+(.+)$", body, re.M)
+    h1 = re.search(r"^#\s+(.+)$", body, re.MULTILINE)
     h1_text = h1.group(1).strip() if h1 else ""
     if fm.get("cover_kicker"):
         kicker = str(fm["cover_kicker"])
@@ -1526,26 +1890,60 @@ def build_meta(fm: dict, body: str, path: Path) -> DocMeta:
     if fm.get("cover_fields"):
         fields = [tuple(map(str, f)) for f in fm["cover_fields"]]
     else:
-        fields = [(lab_, str(fm[k])) for k, lab_ in (
-            ("duree", "Durée"), ("format", "Format"), ("prerequis", "Prérequis"),
-            ("livrable", "Livrable"), ("stack", "Stack")) if fm.get(k)]
-    header = running if running.lower().startswith("module") else f"Module {module} · {running}"
+        fields = [
+            (lab_, str(fm[k]))
+            for k, lab_ in (
+                ("duree", "Durée"),
+                ("format", "Format"),
+                ("prerequis", "Prérequis"),
+                ("livrable", "Livrable"),
+                ("stack", "Stack"),
+            )
+            if fm.get(k)
+        ]
+    header = (
+        running
+        if running.lower().startswith("module")
+        else f"Module {module} · {running}"
+    )
     return DocMeta(
-        doc_type="lab", title=title, subtitle=subtitle, kicker=kicker, fields=fields,
+        doc_type="lab",
+        title=title,
+        subtitle=subtitle,
+        kicker=kicker,
+        fields=fields,
         header=f"MLOps · {header}",
-        footer_left=str(fm.get("footer_left", "Cycle Ingénieur Informatique — Cours MLOps 36h")),
-        cover_footer_title=str(fm.get("cover_footer_title", "Cycle Ingénieur Informatique")),
-        cover_footer_text=str(fm.get("cover_footer_text",
-                                     f"Cours MLOps — 36h · Document compagnon des slides du Module {module}")),
-        pdf_title=f"MLOps — {running}" if running.lower().startswith("module") else f"MLOps — Module {module} — {running}",
+        footer_left=str(
+            fm.get("footer_left", "Cycle Ingénieur Informatique — Cours MLOps 36h")
+        ),
+        cover_footer_title=str(
+            fm.get("cover_footer_title", "Cycle Ingénieur Informatique")
+        ),
+        cover_footer_text=str(
+            fm.get(
+                "cover_footer_text",
+                f"Cours MLOps — 36h · Document compagnon des slides du Module {module}",
+            )
+        ),
+        pdf_title=f"MLOps — {running}"
+        if running.lower().startswith("module")
+        else f"MLOps — Module {module} — {running}",
         pdf_subject=subtitle or title,
-        keywords=", ".join(["MLOps", f"Module {module}"] + [s.strip() for s in str(fm.get("stack", "")).split("·") if s.strip()]),
-        top_bar=False, title_size=38,
-        out_name=f"MLOps_Module{module}_Lab.pdf" if module is not None else f"{path.parent.name}.pdf",
+        keywords=", ".join(
+            ["MLOps", f"Module {module}"]
+            + [s.strip() for s in str(fm.get("stack", "")).split("·") if s.strip()]
+        ),
+        top_bar=False,
+        title_size=38,
+        out_name=f"MLOps_Module{module}_Lab.pdf"
+        if module is not None
+        else f"{path.parent.name}.pdf",
     )
 
 
-def draw_runs(canv, x: float, y: float, text: str, font: str, size: float, color) -> None:
+def draw_runs(
+    canv, x: float, y: float, text: str, font: str, size: float, color
+) -> None:
     """Écrit une ligne sur le canevas avec repli de police glyphe par glyphe (couverture)."""
     tx = canv.beginText(x, y)
     for chunk, fb, col in glyph_runs(text, "Sans"):
@@ -1555,8 +1953,17 @@ def draw_runs(canv, x: float, y: float, text: str, font: str, size: float, color
     canv.drawText(tx)
 
 
-def draw_lines(canv, x: float, y: float, text: str, font: str, size: float, leading: float,
-               color, maxw: float) -> float:
+def draw_lines(
+    canv,
+    x: float,
+    y: float,
+    text: str,
+    font: str,
+    size: float,
+    leading: float,
+    color,
+    maxw: float,
+) -> float:
     """Paragraphe sur le canevas (1re ligne de base à `y`) ; renvoie la dernière ligne de base."""
     lines = simpleSplit(text, font, size, maxw) or [""]
     for i, line in enumerate(lines):
@@ -1605,24 +2012,52 @@ def draw_cover(canv, meta: DocMeta) -> None:
     y = first - (len(lines) - 1) * lead
 
     if meta.subtitle:
-        y = draw_lines(canv, x, y - 42.5, meta.subtitle, "Sans-Italic", 16, 19.2, C["cover_soft"], maxw)
+        y = draw_lines(
+            canv,
+            x,
+            y - 42.5,
+            meta.subtitle,
+            "Sans-Italic",
+            16,
+            19.2,
+            C["cover_soft"],
+            maxw,
+        )
     y -= 42.5
     canv.setStrokeColor(C["teal"])
     canv.setLineWidth(2)
     canv.line(x, y, x + 170, y)
 
     fs = 11 if meta.doc_type != "syllabus" else 10.5
-    label_w = max([pdfmetrics.stringWidth(lbl, "Sans-Bold", fs) for lbl, _ in meta.fields] + [60]) + 22
+    label_w = (
+        max(
+            [pdfmetrics.stringWidth(lbl, "Sans-Bold", fs) for lbl, _ in meta.fields]
+            + [60]
+        )
+        + 22
+    )
     label_w = max(label_w, 85)
     y -= 42.5
     for label, value in meta.fields:
         draw_runs(canv, x, y, label, "Sans-Bold", fs, colors.white)
-        last = draw_lines(canv, x + label_w, y, value, "Sans", fs, fs * 1.25, C["cover_soft"], maxw - label_w)
+        last = draw_lines(
+            canv,
+            x + label_w,
+            y,
+            value,
+            "Sans",
+            fs,
+            fs * 1.25,
+            C["cover_soft"],
+            maxw - label_w,
+        )
         y = last - fs * 1.8
 
     draw_runs(canv, x, 51.0, meta.cover_footer_title, "Sans-Bold", 10, C["teal"])
     if meta.cover_footer_text:
-        draw_lines(canv, x, 34.0, meta.cover_footer_text, "Sans", 9, 11, C["cover_soft"], maxw)
+        draw_lines(
+            canv, x, 34.0, meta.cover_footer_text, "Sans", 9, 11, C["cover_soft"], maxw
+        )
     canv.restoreState()
 
 
@@ -1649,20 +2084,45 @@ def draw_page_frame(canv, doc, meta: DocMeta) -> None:
 class CourseDoc(BaseDocTemplate):
     def __init__(self, filename, meta: DocMeta, **kw):
         super().__init__(
-            filename, pagesize=A4, leftMargin=MARGIN_X, rightMargin=MARGIN_X,
-            topMargin=PAGE_H - FRAME_TOP, bottomMargin=FRAME_BOTTOM,
-            title=meta.pdf_title, author="Cours MLOps", subject=meta.pdf_subject,
-            creator="tools/build_pdf (ReportLab)", keywords=meta.keywords, lang="fr-FR",
-            displayDocTitle=1, initialFontName="Sans", initialFontSize=10, initialLeading=12, **kw,
+            filename,
+            pagesize=A4,
+            leftMargin=MARGIN_X,
+            rightMargin=MARGIN_X,
+            topMargin=PAGE_H - FRAME_TOP,
+            bottomMargin=FRAME_BOTTOM,
+            title=meta.pdf_title,
+            author="Cours MLOps",
+            subject=meta.pdf_subject,
+            creator="tools/build_pdf (ReportLab)",
+            keywords=meta.keywords,
+            lang="fr-FR",
+            displayDocTitle=1,
+            initialFontName="Sans",
+            initialFontSize=10,
+            initialLeading=12,
+            **kw,
         )
         self.meta = meta
-        frame = Frame(MARGIN_X, FRAME_BOTTOM, CONTENT_W, FRAME_TOP - FRAME_BOTTOM,
-                      leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, id="content")
-        cover_frame = Frame(MARGIN_X, FRAME_BOTTOM, CONTENT_W, FRAME_TOP - FRAME_BOTTOM, id="cover")
-        self.addPageTemplates([
-            PageTemplate(id="cover", frames=[cover_frame], onPage=self._on_cover),
-            PageTemplate(id="content", frames=[frame], onPage=self._on_page),
-        ])
+        frame = Frame(
+            MARGIN_X,
+            FRAME_BOTTOM,
+            CONTENT_W,
+            FRAME_TOP - FRAME_BOTTOM,
+            leftPadding=0,
+            rightPadding=0,
+            topPadding=0,
+            bottomPadding=0,
+            id="content",
+        )
+        cover_frame = Frame(
+            MARGIN_X, FRAME_BOTTOM, CONTENT_W, FRAME_TOP - FRAME_BOTTOM, id="cover"
+        )
+        self.addPageTemplates(
+            [
+                PageTemplate(id="cover", frames=[cover_frame], onPage=self._on_cover),
+                PageTemplate(id="content", frames=[frame], onPage=self._on_page),
+            ]
+        )
 
     def _on_cover(self, canv, doc):
         canv.showOutline()
@@ -1694,7 +2154,9 @@ def collect_anchors(tree: SyntaxTreeNode) -> set[str]:
 def build_one(md_path: Path, out_dir: Path) -> tuple[Path, int]:
     fm, body = load_markdown(md_path)
     meta = build_meta(fm, body, md_path)
-    md = MarkdownIt("commonmark", {"html": True, "typographer": False}).enable(["table", "strikethrough"])
+    md = MarkdownIt("commonmark", {"html": True, "typographer": False}).enable(
+        ["table", "strikethrough"]
+    )
     tree = SyntaxTreeNode(md.parse(body))
     h1s = sum(1 for n in tree.children if n.type == "heading" and n.tag == "h1")
     outline = OutlineState()
@@ -1710,9 +2172,18 @@ def build_one(md_path: Path, out_dir: Path) -> tuple[Path, int]:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Énoncés Markdown du cours MLOps -> PDF (charte du cours).")
-    ap.add_argument("inputs", nargs="+", type=Path, help="fichiers Markdown (labs/*/README.md, docs/syllabus.md)")
-    ap.add_argument("-o", "--output", type=Path, default=Path("dist/pdf"), help="dossier de sortie")
+    ap = argparse.ArgumentParser(
+        description="Énoncés Markdown du cours MLOps -> PDF (charte du cours)."
+    )
+    ap.add_argument(
+        "inputs",
+        nargs="+",
+        type=Path,
+        help="fichiers Markdown (labs/*/README.md, docs/syllabus.md)",
+    )
+    ap.add_argument(
+        "-o", "--output", type=Path, default=Path("dist/pdf"), help="dossier de sortie"
+    )
     args = ap.parse_args(argv)
     register_fonts()
     failures = 0
@@ -1731,7 +2202,10 @@ def main(argv=None) -> int:
         print(f"{out}  ({pages} pages)  <- {path}")
         if MISSING_GLYPHS:
             chars = " ".join(f"U+{ord(c):04X}" for c in sorted(MISSING_GLYPHS))
-            print(f"  attention : glyphes sans police, remplacés par □ : {chars}", file=sys.stderr)
+            print(
+                f"  attention : glyphes sans police, remplacés par □ : {chars}",
+                file=sys.stderr,
+            )
     return 1 if failures else 0
 
 
