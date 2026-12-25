@@ -1,3 +1,4 @@
+# ruff: noqa: I001
 from kfp.dsl import HTML, Markdown
 
 """Composants KFP du pipeline de scoring (Lab 2).
