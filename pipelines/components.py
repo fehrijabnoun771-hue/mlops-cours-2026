@@ -156,9 +156,8 @@ def evaluate_model(
     mlflow_uri: str,
 ) -> float:
     """Stage « evaluate » : python -m src.evaluate ; métriques dans l'UI KFP et MLflow."""
-    import json  # noqa: PLC0415
+    import json
     from pathlib import Path
-
     import pandas as pd
     from mlflow import MlflowClient
 
