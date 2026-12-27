@@ -8,4 +8,4 @@ metadata:
   name: scoring-model
 spec:
   predictor:
-    canaryTrafficPercent: 50
+    canaryTrafficPercent: 100
