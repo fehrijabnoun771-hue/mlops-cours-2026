@@ -3,7 +3,7 @@
 # Lab 7 — Stack d'observabilité dans le namespace "monitoring" (idempotent).
 #   kube-prometheus-stack : Prometheus, Alertmanager, Grafana, operator, exporters
 #   prometheus-pushgateway: réception des métriques du job de drift (CronJob)
-#   Loki (monolithique)   : stockage des logs (chart grafana-community/loki)
+#   Loki (monolithique)   : stockage des logs (chart/loki)
 #   Grafana Alloy         : collecte des logs des pods -> Loki (remplace Promtail)
 #
 # Usage (depuis la racine du repo) :
@@ -52,38 +52,38 @@ repos() {
   helm repo add prometheus-community https://prometheus-community.github.io/helm-charts \
     --force-update >/dev/null
   # Chart Loki : maintenu par la communauté depuis 2026 (grafana/loki-stack est déprécié)
-  helm repo add grafana-community https://grafana-community.github.io/helm-charts \
+  helm repo add https://grafana-community.github.io/helm-charts \
     --force-update >/dev/null
   helm repo add grafana https://grafana.github.io/helm-charts --force-update >/dev/null
-  helm repo update prometheus-community grafana-community grafana >/dev/null
+  helm repo update prometheus-community grafana >/dev/null
 }
 
 install_kps() {
   echo ">>> kube-prometheus-stack ${KUBE_PROMETHEUS_STACK_VERSION} (values : ${KPS_VALUES})"
-  helm_up kube-prom-stack prometheus-community/kube-prometheus-stack \
+  helm_up kube-prom-stack oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack \
     --version "${KUBE_PROMETHEUS_STACK_VERSION}" \
     --values "${KPS_VALUES}" --wait --timeout 10m
 }
 
 install_pushgateway() {
   echo ">>> prometheus-pushgateway ${PUSHGATEWAY_CHART_VERSION}"
-  helm_up prometheus-pushgateway prometheus-community/prometheus-pushgateway \
+  helm_up prometheus-pushgateway oci://ghcr.io/prometheus-community/charts/prometheus-pushgateway \
     --version "${PUSHGATEWAY_CHART_VERSION}" \
     --values "$HERE/values-pushgateway.yaml" --wait --timeout 5m
 }
 
 install_loki() {
-  echo ">>> Loki (chart grafana-community/loki ${LOKI_CHART_VERSION})"
-  helm_up loki grafana-community/loki \
+  echo ">>> Loki (chart/loki ${LOKI_CHART_VERSION})"
+  helm_up loki/loki \
     --version "${LOKI_CHART_VERSION}" \
     --values "$HERE/values-loki.yaml" --wait --timeout 10m
-  echo ">>> Grafana Alloy (chart grafana/alloy ${ALLOY_CHART_VERSION})"
-  helm_up alloy grafana/alloy \
+  echo ">>> Grafana Alloy (chart oci://ghcr.io/grafana/helm-charts/alloy ${ALLOY_CHART_VERSION})"
+  helm_up alloy oci://ghcr.io/grafana/helm-charts/alloy \
     --version "${ALLOY_CHART_VERSION}" \
     --values "$HERE/values-alloy.yaml" --wait --timeout 5m
 }
 
-repos
+# repos via OCI ghcr.io
 case "$COMPONENT" in
   kps) install_kps ;;
   pushgateway) install_pushgateway ;;

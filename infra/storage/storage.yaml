@@ -94,7 +94,6 @@ spec:
             - -filer
             - -s3
             - -s3.config=/etc/seaweedfs/s3.json
-            - -master.volumePreallocate=false
             - -master.volumeSizeLimitMB=1024
           ports:
             - { name: s3, containerPort: 8333 }

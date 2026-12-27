@@ -97,17 +97,18 @@ business_ok() {
     prom_has "ml_inference_latency_seconds_count{${sel}}" &&
     prom_has "http_requests_total{${sel},handler=\"/predict\"}" &&
     prom_has "ml_model_info{${sel}}" || return 1
-  for attr in $(py -c 'from src.dataset_config import load_config
-cfg = load_config()
-print(" ".join(s.column for s in cfg.sensitive if s.column in cfg.features))'); do
+  while IFS= read -r attr; do
+    [ -z "$attr" ] && continue
     prom_has "ml_predictions_by_group_total{${sel},attribute=\"${attr}\"}" || return 1
-  done
+  done < <(py -c 'from src.dataset_config import load_config
+cfg = load_config()
+print("\n".join(s.column for s in cfg.sensitive if s.column in cfg.features))')
 }
 dashboards_ok() {
   local cm
   cm=$(k get configmap -n "$MON_NS" -l grafana_dashboard=1 -o name | grep scoring) || return 1
   [ -n "$cm" ] &&
-    k exec -n "$MON_NS" deploy/kube-prom-stack-grafana -c grafana -- \
+    k exec -n "$MON_NS" deploy/kube-prom-stack-grafana -c grafana-sc-dashboard -- \
       test -f /tmp/dashboards/scoring-overview.json
 }
 rules_ok() {
