@@ -12,3 +12,10 @@ images:
     newTag: "2.1.16"
 patches:
   - path: canary.yaml
+  - target:
+      kind: InferenceService
+      name: scoring-model
+    patch: |-
+      - op: add
+        path: /spec/predictor/serviceAccountName
+        value: scoring-sa

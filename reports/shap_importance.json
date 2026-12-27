@@ -1,0 +1,27 @@
+{
+  "model_version": "3",
+  "estimator": "LogisticRegression",
+  "explainer": "LinearExplainer",
+  "output_space": "log-odds",
+  "decision_threshold": 0.613448,
+  "importance": {
+    "weapon_present": 0.6286,
+    "Crm Cd": 0.614,
+    "Part 1-2": 0.418,
+    "Premis Cd": 0.2663,
+    "Rpt Dist No": 0.1443,
+    "Vict Descent": 0.1219,
+    "Vict Sex": 0.072,
+    "TIME OCC": 0.0459,
+    "report_delay_days": 0.0394,
+    "Vict Age": 0.0299,
+    "AREA": 0.0225,
+    "LON": 0.022,
+    "LAT": 0.0004
+  },
+  "sensitive_ranks": {
+    "Vict Age": 10,
+    "Vict Sex": 7,
+    "Vict Descent": 6
+  }
+}

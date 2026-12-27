@@ -1,0 +1,304 @@
+{
+  "model_name": "scoring-model",
+  "model_version": "3",
+  "decision_threshold": 0.613448,
+  "n_test": 16807,
+  "business_cost": 5446.0,
+  "refusal_rate": 0.2678050812161599,
+  "attributes": {
+    "Vict Age": {
+      "groups_column": "Vict Age_group",
+      "groups": {
+        "<25": {
+          "n": 1856.0,
+          "taux_defaut": 0.2165948275862069,
+          "taux_refus": 0.3857758620689655,
+          "TPR": 0.763681592039801,
+          "FPR": 0.281292984869326,
+          "cout_moyen": 0.3739224137931034,
+          "refus_ic95_bas": 0.36118449546869164,
+          "refus_ic95_haut": 0.40789832645507823
+        },
+        ">=25": {
+          "n": 10848.0,
+          "taux_defaut": 0.1870390855457227,
+          "taux_refus": 0.3148967551622419,
+          "TPR": 0.7225234105470675,
+          "FPR": 0.22111350493253204,
+          "cout_moyen": 0.33545353982300885,
+          "refus_ic95_bas": 0.3070666074292085,
+          "refus_ic95_haut": 0.32250818661177955
+        },
+        "nan": {
+          "n": 4103.0,
+          "taux_defaut": 0.102364123811845,
+          "taux_refus": 0.08993419449183525,
+          "TPR": 0.30714285714285716,
+          "FPR": 0.065164268259571,
+          "cout_moyen": 0.27126492810138925,
+          "refus_ic95_bas": 0.08190843332889002,
+          "refus_ic95_haut": 0.09852283989669441
+        }
+      },
+      "demographic_parity_difference": 0.29584166757713026,
+      "demographic_parity_ratio": 0.23312550974419863,
+      "acceptance_rate_ratio": 0.6749227739504645,
+      "equalized_odds_difference": 0.45653873489694385,
+      "false_positive_rate_difference": 0.21612871660975502,
+      "most_refused_group": "<25",
+      "small_groups": []
+    },
+    "Vict Sex": {
+      "groups_column": "Vict Sex",
+      "groups": {
+        "F": {
+          "n": 5636.0,
+          "taux_defaut": 0.2265791341376863,
+          "taux_refus": 0.38591199432221435,
+          "TPR": 0.8050117462803446,
+          "FPR": 0.26313374627208075,
+          "cout_moyen": 0.33605393896380414,
+          "refus_ic95_bas": 0.3747124997215559,
+          "refus_ic95_haut": 0.39758137721545367
+        },
+        "M": {
+          "n": 7822.0,
+          "taux_defaut": 0.1641523906929174,
+          "taux_refus": 0.2680900025568908,
+          "TPR": 0.617601246105919,
+          "FPR": 0.19944937289691037,
+          "cout_moyen": 0.35502429046279727,
+          "refus_ic95_bas": 0.2573470507505951,
+          "refus_ic95_haut": 0.2776407166347176
+        },
+        "X": {
+          "n": 3349.0,
+          "taux_defaut": 0.08659301283965362,
+          "taux_refus": 0.06837862048372649,
+          "TPR": 0.2793103448275862,
+          "FPR": 0.04838182412553122,
+          "cout_moyen": 0.23141236189907435,
+          "refus_ic95_bas": 0.060192262667640176,
+          "refus_ic95_haut": 0.07765342903838363
+        }
+      },
+      "demographic_parity_difference": 0.31753337383848784,
+      "demographic_parity_ratio": 0.1771870827799,
+      "acceptance_rate_ratio": 0.6591604907099051,
+      "equalized_odds_difference": 0.5257014014527583,
+      "false_positive_rate_difference": 0.21475192214654953,
+      "most_refused_group": "F",
+      "small_groups": []
+    },
+    "Vict Descent": {
+      "groups_column": "Vict Descent",
+      "groups": {
+        "A": {
+          "n": 397.0,
+          "taux_defaut": 0.17632241813602015,
+          "taux_refus": 0.2216624685138539,
+          "TPR": 0.6285714285714286,
+          "FPR": 0.1345565749235474,
+          "cout_moyen": 0.30730478589420657,
+          "refus_ic95_bas": 0.18561365321596862,
+          "refus_ic95_haut": 0.26166201958399077
+        },
+        "B": {
+          "n": 2552.0,
+          "taux_defaut": 0.20219435736677116,
+          "taux_refus": 0.37813479623824453,
+          "TPR": 0.7403100775193798,
+          "FPR": 0.2863457760314342,
+          "cout_moyen": 0.3859717868338558,
+          "refus_ic95_bas": 0.35934673083036606,
+          "refus_ic95_haut": 0.3957081840664836
+        },
+        "C": {
+          "n": 161.0,
+          "taux_defaut": 0.018633540372670808,
+          "taux_refus": 0.0,
+          "TPR": 0.0,
+          "FPR": 0.0,
+          "cout_moyen": 0.055900621118012424,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.0
+        },
+        "D": {
+          "n": 4.0,
+          "taux_defaut": 0.0,
+          "taux_refus": 0.0,
+          "TPR": 0.0,
+          "FPR": 0.0,
+          "cout_moyen": 0.0,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.0
+        },
+        "F": {
+          "n": 77.0,
+          "taux_defaut": 0.0,
+          "taux_refus": 0.012987012987012988,
+          "TPR": 0.0,
+          "FPR": 0.012987012987012988,
+          "cout_moyen": 0.012987012987012988,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.03850000000000001
+        },
+        "G": {
+          "n": 2.0,
+          "taux_defaut": 0.0,
+          "taux_refus": 0.0,
+          "TPR": 0.0,
+          "FPR": 0.0,
+          "cout_moyen": 0.0,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.0
+        },
+        "H": {
+          "n": 6220.0,
+          "taux_defaut": 0.23440514469453377,
+          "taux_refus": 0.4059485530546624,
+          "TPR": 0.7729766803840878,
+          "FPR": 0.29357412851742964,
+          "cout_moyen": 0.38440514469453374,
+          "refus_ic95_bas": 0.39414341077691295,
+          "refus_ic95_haut": 0.41742838859635173
+        },
+        "I": {
+          "n": 34.0,
+          "taux_defaut": 0.0,
+          "taux_refus": 0.029411764705882353,
+          "TPR": 0.0,
+          "FPR": 0.029411764705882353,
+          "cout_moyen": 0.029411764705882353,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.10020270270270275
+        },
+        "J": {
+          "n": 43.0,
+          "taux_defaut": 0.023255813953488372,
+          "taux_refus": 0.0,
+          "TPR": 0.0,
+          "FPR": 0.0,
+          "cout_moyen": 0.06976744186046512,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.0
+        },
+        "K": {
+          "n": 126.0,
+          "taux_defaut": 0.031746031746031744,
+          "taux_refus": 0.007936507936507936,
+          "TPR": 0.25,
+          "FPR": 0.0,
+          "cout_moyen": 0.07142857142857142,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.02363633477266955
+        },
+        "L": {
+          "n": 1.0,
+          "taux_defaut": 0.0,
+          "taux_refus": 0.0,
+          "TPR": 0.0,
+          "FPR": 0.0,
+          "cout_moyen": 0.0,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.0
+        },
+        "O": {
+          "n": 1019.0,
+          "taux_defaut": 0.13444553483807656,
+          "taux_refus": 0.2266928361138371,
+          "TPR": 0.5547445255474452,
+          "FPR": 0.17573696145124718,
+          "cout_moyen": 0.33169774288518156,
+          "refus_ic95_bas": 0.20232504507924456,
+          "refus_ic95_haut": 0.24930793401871937
+        },
+        "P": {
+          "n": 9.0,
+          "taux_defaut": 0.0,
+          "taux_refus": 0.0,
+          "TPR": 0.0,
+          "FPR": 0.0,
+          "cout_moyen": 0.0,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.0
+        },
+        "S": {
+          "n": 1.0,
+          "taux_defaut": 0.0,
+          "taux_refus": 0.0,
+          "TPR": 0.0,
+          "FPR": 0.0,
+          "cout_moyen": 0.0,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.0
+        },
+        "U": {
+          "n": 2.0,
+          "taux_defaut": 0.0,
+          "taux_refus": 0.0,
+          "TPR": 0.0,
+          "FPR": 0.0,
+          "cout_moyen": 0.0,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.0
+        },
+        "V": {
+          "n": 35.0,
+          "taux_defaut": 0.0,
+          "taux_refus": 0.0,
+          "TPR": 0.0,
+          "FPR": 0.0,
+          "cout_moyen": 0.0,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.0
+        },
+        "W": {
+          "n": 2571.0,
+          "taux_defaut": 0.13146635550369506,
+          "taux_refus": 0.1676390509529366,
+          "TPR": 0.5207100591715976,
+          "FPR": 0.1141961486789073,
+          "cout_moyen": 0.2882147024504084,
+          "refus_ic95_bas": 0.15593906629281032,
+          "refus_ic95_haut": 0.18110925118235793
+        },
+        "X": {
+          "n": 3536.0,
+          "taux_defaut": 0.0916289592760181,
+          "taux_refus": 0.07296380090497738,
+          "TPR": 0.2962962962962963,
+          "FPR": 0.050435865504358655,
+          "cout_moyen": 0.23925339366515838,
+          "refus_ic95_bas": 0.06462677478218998,
+          "refus_ic95_haut": 0.08320794467293265
+        },
+        "Z": {
+          "n": 17.0,
+          "taux_defaut": 0.0,
+          "taux_refus": 0.0,
+          "TPR": 0.0,
+          "FPR": 0.0,
+          "cout_moyen": 0.0,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.0
+        }
+      },
+      "demographic_parity_difference": 0.4059485530546624,
+      "demographic_parity_ratio": 0.0,
+      "acceptance_rate_ratio": 0.5940514469453376,
+      "equalized_odds_difference": 0.7729766803840878,
+      "false_positive_rate_difference": 0.29357412851742964,
+      "most_refused_group": "H",
+      "small_groups": [
+        "D",
+        "G",
+        "L",
+        "P",
+        "S",
+        "U",
+        "Z"
+      ]
+    }
+  }
+}

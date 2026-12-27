@@ -1,0 +1,33 @@
+Champion v3 · seuil 0.613 · coût de référence 5446
+
+=== Attribut sensible : Vict Age ===
+                              coût   Δcoût refus DP diff ratio acc. EO diff attribut en prod
+champion                      5446   +0.0%   27%   0.296       0.67   0.457              oui
+sans_attribut                 5612   +3.0%   26%   0.279       0.70   0.436              non
+threshold_optimizer_accuracy  8103  +48.8%    3%   0.007       0.99   0.066              oui
+threshold_optimizer_cout      5858   +7.6%   29%   0.064       0.91   0.036              oui
+exponentiated_gradient        5953   +9.3%   23%   0.102       0.87   0.063              non
+Proxy : le groupe se devine sans la colonne avec une AUC de 0.85
+        variables les plus révélatrices : TIME OCC (0.64), LAT (0.64), LON (0.64)
+
+=== Attribut sensible : Vict Sex ===
+                              coût   Δcoût refus DP diff ratio acc. EO diff attribut en prod
+champion                      5446   +0.0%   27%   0.318       0.66   0.526              oui
+sans_attribut                 5695   +4.6%   26%   0.317       0.66   0.552              non
+threshold_optimizer_accuracy  8215  +50.8%    2%   0.002       1.00   0.054              oui
+threshold_optimizer_cout      6166  +13.2%   22%   0.065       0.92   0.044              oui
+exponentiated_gradient        6011  +10.4%   26%   0.095       0.88   0.114              non
+Proxy : le groupe se devine sans la colonne avec une AUC de 0.69
+        variables les plus révélatrices : TIME OCC (0.45), Vict Age (0.45), LAT (0.45)
+
+=== Attribut sensible : Vict Descent ===
+                              coût   Δcoût refus DP diff ratio acc. EO diff attribut en prod
+champion                      5446   +0.0%   27%   0.394       0.61   0.772              oui
+sans_attribut                 5635   +3.5%   26%   0.376       0.62   0.737              non
+threshold_optimizer_accuracy  8553  +57.1%    0%   0.000       1.00   0.000              oui
+threshold_optimizer_cout      6144  +12.8%   31%   0.165       0.80   0.700              oui
+exponentiated_gradient        6189  +13.6%   26%   0.236       0.75   0.657              non
+Proxy : le groupe se devine sans la colonne avec une AUC de 0.59
+        variables les plus révélatrices : TIME OCC (0.38), Vict Age (0.38), LAT (0.38)
+
+-> reports/fairness_mitigated.json

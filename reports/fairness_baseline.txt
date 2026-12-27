@@ -1,0 +1,61 @@
+Modèle scoring-model v3 · seuil de décision 0.613
+16807 demandes de test · prédiction 1 = « 1 » = REFUS
+Global : refus 27%, coût métier 5446
+
+=== Attribut sensible : Vict Age ===
+                    n taux_defaut taux_refus  TPR  FPR cout_moyen   refus_IC95
+Vict Age_group                                                                
+<25              1856         22%        39%  76%  28%       0.37  [36% ; 41%]
+>=25            10848         19%        31%  72%  22%       0.34  [31% ; 32%]
+nan              4103         10%         9%  31%   7%       0.27   [8% ; 10%]
+(ensemble)      16807         17%        27%  67%  19%       0.32             
+Demographic Parity Diff (refus)  : 0.296
+Demographic Parity Ratio (refus) : 0.233
+Ratio d'acceptation (4/5)        : 0.675  <-- sous la règle des 4/5
+Equalized Odds Diff (TPR/FPR)    : 0.457
+Groupe le plus refusé            : <25
+
+=== Attribut sensible : Vict Sex ===
+                n taux_defaut taux_refus  TPR  FPR cout_moyen   refus_IC95
+Vict Sex                                                                  
+F            5636         23%        39%  81%  26%       0.34  [37% ; 40%]
+M            7822         16%        27%  62%  20%       0.36  [26% ; 28%]
+X            3349          9%         7%  28%   5%       0.23    [6% ; 8%]
+(ensemble)  16807         17%        27%  67%  19%       0.32             
+Demographic Parity Diff (refus)  : 0.318
+Demographic Parity Ratio (refus) : 0.177
+Ratio d'acceptation (4/5)        : 0.659  <-- sous la règle des 4/5
+Equalized Odds Diff (TPR/FPR)    : 0.526
+Groupe le plus refusé            : F
+
+=== Attribut sensible : Vict Descent ===
+                  n taux_defaut taux_refus  TPR  FPR cout_moyen   refus_IC95
+Vict Descent                                                                
+A               397         18%        22%  63%  13%       0.31  [19% ; 26%]
+B              2552         20%        38%  74%  29%       0.39  [36% ; 40%]
+C               161          2%         0%   0%   0%       0.06    [0% ; 0%]
+D                 4          0%         0%   0%   0%       0.00    [0% ; 0%]
+F                77          0%         1%   0%   1%       0.01    [0% ; 4%]
+G                 2          0%         0%   0%   0%       0.00    [0% ; 0%]
+H              6220         23%        41%  77%  29%       0.38  [39% ; 42%]
+I                34          0%         3%   0%   3%       0.03   [0% ; 10%]
+J                43          2%         0%   0%   0%       0.07    [0% ; 0%]
+K               126          3%         1%  25%   0%       0.07    [0% ; 2%]
+L                 1          0%         0%   0%   0%       0.00    [0% ; 0%]
+O              1019         13%        23%  55%  18%       0.33  [20% ; 25%]
+P                 9          0%         0%   0%   0%       0.00    [0% ; 0%]
+S                 1          0%         0%   0%   0%       0.00    [0% ; 0%]
+U                 2          0%         0%   0%   0%       0.00    [0% ; 0%]
+V                35          0%         0%   0%   0%       0.00    [0% ; 0%]
+W              2571         13%        17%  52%  11%       0.29  [16% ; 18%]
+X              3536          9%         7%  30%   5%       0.24    [6% ; 8%]
+Z                17          0%         0%   0%   0%       0.00    [0% ; 0%]
+(ensemble)    16807         17%        27%  67%  19%       0.32             
+Demographic Parity Diff (refus)  : 0.406
+Demographic Parity Ratio (refus) : 0.000
+Ratio d'acceptation (4/5)        : 0.594  <-- sous la règle des 4/5
+Equalized Odds Diff (TPR/FPR)    : 0.773
+Groupe le plus refusé            : H
+Attention : moins de 30 demandes pour ['D', 'G', 'L', 'P', 'S', 'U', 'Z']
+
+-> reports/fairness_baseline.json
