@@ -1,0 +1,17 @@
+Evaluating: Quels outils utilise-t-on pour versionner les donn...
+Evaluating: Quel stockage objet S3 le cours utilise-t-il, et p...
+Evaluating: Comment désigner le modèle en production dans le r...
+Evaluating: Dans quel format MLflow 3 sérialise-t-il un modèle...
+Evaluating: Quel jeu de données sert de fil rouge au cours ?...
+
+Juge : qwen3.5:0.8b — 5 questions × 4 métriques
+Scored 1/5: faithfulness=1.00, answer_relevancy=0.00, context_precision=1.00, context_recall=1.00
+Scored 2/5: faithfulness=1.00, answer_relevancy=0.00, context_precision=1.00, context_recall=0.50
+Scored 3/5: faithfulness=1.00, answer_relevancy=0.00, context_precision=0.80, context_recall=1.00
+Scored 4/5: faithfulness=1.00, answer_relevancy=0.00, context_precision=1.00, context_recall=1.00
+Scored 5/5: faithfulness=1.00, answer_relevancy=0.00, context_precision=0.92, context_recall=1.00
+
+=== RESULTATS RAGAS ===
+{'faithfulness': 1.0, 'answer_relevancy': 0.0, 'context_precision': 0.944, 'context_recall': 0.9}
+
+Details sauves dans /home/fehri/mlops-cours-2026/rag/reports/ragas_results.csv
