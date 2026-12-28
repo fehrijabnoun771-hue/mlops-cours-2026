@@ -1,0 +1,21 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+RUN pip install --no-cache-dir \
+    fastapi uvicorn[standard] onnxruntime numpy pandas scikit-learn \
+    lightgbm xgboost joblib requests pydantic prometheus-client pyyaml
+
+COPY dataset.yaml train_lapd_models.py ./
+COPY src/__init__.py src/dataset_config.py src/
+COPY packaging/app/__init__.py packaging/app/serve.py packaging/app/
+COPY packaging/model/model.onnx packaging/model/metadata.json packaging/model/
+COPY frontend/ frontend/
+COPY data/processed/test.csv data/processed/
+COPY resultats/checkpoints/ resultats/checkpoints/
+
+RUN sed -i 's/port=8501/port=8080/g' frontend/app.py
+
+CMD sh -c "uvicorn packaging.app.serve:app --host 127.0.0.1 --port 8000 & sleep 2 && python frontend/app.py"

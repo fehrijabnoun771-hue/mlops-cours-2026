@@ -24,28 +24,28 @@ def F(n, s, label, aide, d, lo=None, hi=None, opts=None, dec=False):
 
 # Source unique des règles : utilisée par le serveur ET par le navigateur
 FIELDS = [
-    F("TIME OCC", 0, "Heure de l'incident", "Format hhmm : 830 = 08:30", 1500, 0, 2359),
-    F("LAT", 0, "Latitude", "Los Angeles : 33.60 à 34.40", 34.05, 33.6, 34.4, dec=True),
-    F("LON", 0, "Longitude", "Los Angeles : -118.70 à -118.10", -118.24, -118.7, -118.1, dec=True),
-    F("AREA", 0, "Zone LAPD", "1 = Central, 4 = Hollenbeck (1 à 21)", 1, 1, 21),
-    F("Rpt Dist No", 0, "District de signalement", "Sous-secteur, ex. 152 ou 421", 152, 100, 2199),
-    F("Part 1-2", 1, "Gravité légale", "Classification FBI/LAPD", 1, opts={1: "Crime majeur (Part 1)", 2: "Délit mineur (Part 2)"}),
-    F("Crm Cd", 1, "Code de l'infraction", "624 coups, 510 vol de véhicule, 330 vol dans véhicule, 230 agression armée", 624, 100, 999),
-    F("Premis Cd", 1, "Code du lieu", "101 rue, 501 maison, 502 appartement, 108 parking, 203 commerce", 101, 100, 999),
-    F("weapon_present", 1, "Présence d'une arme", "Arme ou menace armée enregistrée", 1, opts={0: "Non (aucune arme)", 1: "Oui (arme signalée)"}),
-    F("report_delay_days", 1, "Délai de signalement (jours)", "0 = le jour même (0 à 1500)", 1, 0, 1500),
-    F("Vict Age", 2, "Âge de la victime", "0 = âge inconnu, sinon entre 1 et 110 ans", 34, 0, 110),
-    F("Vict Sex", 2, "Sexe de la victime", "Selon le rapport LAPD", "M", opts={"M": "Homme", "F": "Femme", "X": "Inconnu / non précisé"}),
-    F("Vict Descent", 2, "Origine enregistrée", "Code démographique LAPD", "H", opts={"H": "Hispanique / Latino", "W": "Blanc", "B": "Noir", "O": "Autre", "A": "Asiatique", "X": "Inconnu"}),
+    F("TIME OCC", 0, "Time of Occurrence", "hhmm format: 830 = 08:30", 1500, 0, 2359),
+    F("LAT", 0, "Latitude", "Los Angeles: 33.60 to 34.40", 34.05, 33.6, 34.4, dec=True),
+    F("LON", 0, "Longitude", "Los Angeles: -118.70 to -118.10", -118.24, -118.7, -118.1, dec=True),
+    F("AREA", 0, "LAPD Area", "1 = Central, 4 = Hollenbeck (1 to 21)", 1, 1, 21),
+    F("Rpt Dist No", 0, "Reporting District", "Sub-sector, e.g. 152 or 421", 152, 100, 2199),
+    F("Part 1-2", 1, "Crime Severity", "FBI/LAPD classification", 1, opts={1: "Major crime (Part 1)", 2: "Minor offense (Part 2)"}),
+    F("Crm Cd", 1, "Crime Code", "624 battery, 510 stolen vehicle, 330 burglary from vehicle, 230 assault w/ deadly weapon", 624, 100, 999),
+    F("Premis Cd", 1, "Premises Code", "101 street, 501 single-family home, 502 apartment, 108 parking lot, 203 store", 101, 100, 999),
+    F("weapon_present", 1, "Weapon Present", "Weapon or armed threat recorded", 1, opts={0: "No (no weapon)", 1: "Yes (weapon reported)"}),
+    F("report_delay_days", 1, "Report Delay (days)", "0 = same day (0 to 1500)", 1, 0, 1500),
+    F("Vict Age", 2, "Victim Age", "0 = unknown age, otherwise 1 to 110 years", 34, 0, 110),
+    F("Vict Sex", 2, "Victim Sex", "As recorded in LAPD report", "M", opts={"M": "Male", "F": "Female", "X": "Unknown / unspecified"}),
+    F("Vict Descent", 2, "Victim Descent", "LAPD demographic code", "H", opts={"H": "Hispanic / Latino", "W": "White", "B": "Black", "O": "Other", "A": "Asian", "X": "Unknown"}),
 ]
 
 # clé: (nom, motif du fichier joblib, seuil, accuracy, recall, f1, auc, coût)
 MODELS = {
     "lightgbm": ("⭐ LightGBM", "lightgbm|lgbm", .575, 79.18, 71.27, .5374, .8541, 5137),
-    "rf": ("RandomForest (optimisé)", "forest|rf", .539, 79.56, 72.99, .5478, .8561, 4976),
+    "rf": ("RandomForest (tuned)", "forest|rf", .539, 79.56, 72.99, .5478, .8561, 4976),
     "hgb": ("HistGradientBoosting", "hist|hgb", .621, 80.48, 67.77, .5409, .8511, 5118),
     "xgb": ("XGBoost", "xgb", .611, 79.41, 69.62, .5342, .8542, 5193),
-    "logreg": ("LogisticRegression (refaite)", "logistic|logreg", .621, 79.35, 68.54, .5297, .8380, 5264),
+    "logreg": ("LogisticRegression (retrained)", "logistic|logreg", .621, 79.35, 68.54, .5297, .8380, 5264),
     "champion": ("Champion Production (ONNX LogReg v3)", None, .6134, 78.60, 67.0, None, None, 5446),
 }
 
@@ -60,7 +60,7 @@ class Base(BaseModel):
     @model_validator(mode="after")
     def regles(self):
         if self.TIME_OCC % 100 > 59:
-            raise ValueError("TIME OCC : les minutes doivent être entre 00 et 59")
+            raise ValueError("TIME OCC: minutes must be between 00 and 59")
         return self
 
 Dossier = create_model("Dossier", __base__=Base,
@@ -120,7 +120,7 @@ def api_predict(q: Demande):
     try:
         return predire(q.modele, q.dossier.model_dump(by_alias=True))
     except Exception as e:
-        raise HTTPException(503, f"Modèle indisponible : {e}")
+        raise HTTPException(503, f"Model unavailable: {e}")
 
 @app.post("/api/compare")
 def api_compare(d: Dossier):
@@ -152,8 +152,8 @@ def api_sample():
             continue
     raise HTTPException(404, "Aucune ligne valide trouvée dans test.csv")
 
-PAGE = r"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Élucidation des affaires LAPD</title>
+PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAPD Crime Clearance Prediction</title>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0b1730;--ink:#17233d;--mut:#5d6a82;--line:#dce2ec;--bg:#f4f6f9;--blue:#1d4ed8;--red:#c22740;--green:#0f7b55;--amber:#8f5b0a}
@@ -181,47 +181,47 @@ dl{display:grid;grid-template-columns:1fr auto;gap:4px;border-top:1px solid var(
 #toast{position:fixed;right:16px;bottom:16px;max-width:380px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s}#toast.on{opacity:1}
 @media(max-width:900px){.grid{grid-template-columns:1fr}aside{position:static;max-height:none}nav a{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="bar"></div>
-<nav><img src="/static/badge.jpg" alt="Insigne"><b>LAPD Clearance</b><a href="#dossier">Dossier</a><a href="#modeles">Modèles</a><a href="#historique">Historique</a></nav>
-<header><h1>Priorisation des affaires criminelles</h1><p>Estimation de la probabilité d'élucidation (données LAPD 2020–2023). Coût métier = 3 × FN + 1 × FP. Aide à la décision sous supervision humaine (AI Act), jamais pour abandonner une enquête.</p></header>
+<nav><img src="/static/badge.jpg" alt="Badge"><b>LAPD Clearance</b><a href="#dossier">Case</a><a href="#modeles">Models</a><a href="#historique">History</a></nav>
+<header><h1>Crime Case Prioritization</h1><p>Clearance probability estimation (LAPD 2020–2023 data). Business cost = 3 × FN + 1 × FP. Decision-support tool under human oversight (EU AI Act) — never used to drop an investigation.</p></header>
 <main><div class="card" id="kpi"></div>
 <div class="grid" id="dossier"><form id="f" novalidate></form>
-<aside><div class="card"><label for="mod">Modèle</label><select id="mod"></select><small id="etat" role="status"></small>
-<button class="go" id="bp">Prédire avec ce modèle</button><button id="bc">Comparer tous les modèles</button><button id="bs">Charger un dossier réel (test.csv)</button><button id="br">Réinitialiser</button></div>
+<aside><div class="card"><label for="mod">Model</label><select id="mod"></select><small id="etat" role="status"></small>
+<button class="go" id="bp">Predict with this model</button><button id="bc">Compare all models</button><button id="bs">Load real case (test.csv)</button><button id="br">Reset</button></div>
 <div class="card" id="res" aria-live="polite"></div></aside></div>
 <section class="card" id="cmp" hidden></section>
-<section class="card" id="modeles"><h2>Performances sur le jeu de test (16 807 dossiers)</h2><div class="scroll"><table><thead><tr><th>Modèle<th>Accuracy<th>Recall<th>F1<th>ROC AUC<th>Coût test<th>Seuil</tr></thead><tbody id="tm"></tbody></table></div><small>Cliquez sur une ligne pour choisir le modèle. LightGBM est retenu par validation croisée, et non sur le score de test.</small></section>
-<section class="card" id="historique"><h2>Historique de la session</h2><div class="scroll"><table><thead><tr><th>Modèle<th>Probabilité<th>Verdict<th>Infraction<th>Zone</tr></thead><tbody id="hist"></tbody></table></div><button id="bx">Exporter en CSV</button></section></main><div id="toast" role="alert"></div>
+<section class="card" id="modeles"><h2>Performance on test set (16,807 cases)</h2><div class="scroll"><table><thead><tr><th>Model<th>Accuracy<th>Recall<th>F1<th>ROC AUC<th>Test Cost<th>Threshold</tr></thead><tbody id="tm"></tbody></table></div><small>Click a row to select the model. LightGBM is selected via cross-validation, not test score.</small></section>
+<section class="card" id="historique"><h2>Session History</h2><div class="scroll"><table><thead><tr><th>Model<th>Probability<th>Verdict<th>Offense<th>Area</tr></thead><tbody id="hist"></tbody></table></div><button id="bx">Export CSV</button></section></main><div id="toast" role="alert"></div>
 <script>
 const FIELDS=__F__,MODELS=__M__,$=i=>document.getElementById(i),H=[],pc=x=>(100*x).toFixed(2)+' %',num=(x,d)=>x==null?'—':x.toFixed(d);
-const verdict=c=>c?'✅ Affaire élucidée (1)':'⏳ Affaire non élucidée (0)',avis='<small>Estimation statistique : la décision finale appartient à l’opérateur humain.</small>';
+const verdict=c=>c?'✅ Case Cleared (1)':'⏳ Case Not Cleared (0)',avis='<small>Statistical estimate: final decision belongs to the human operator.</small>';
 let T;function toast(m){$('toast').textContent=m;$('toast').className='on';clearTimeout(T);T=setTimeout(()=>$('toast').className='',4000)}
 $('mod').innerHTML=Object.entries(MODELS).map(([k,m])=>`<option value="${k}">${m[0]}</option>`).join('');
-$('tm').innerHTML=Object.entries(MODELS).map(([k,[n,,s,a,r,f,u,c]])=>`<tr data-k="${k}"><td>${n.replace('⭐ ','')}${k=='lightgbm'?' <span class="pill">★ Retenu</span>':''}<td>${num(a,2)} %<td>${num(r,2)} %<td>${num(f,4)}<td>${num(u,4)}<td>${c.toLocaleString('fr')}<td>${s}`).join('');
+$('tm').innerHTML=Object.entries(MODELS).map(([k,[n,,s,a,r,f,u,c]])=>`<tr data-k="${k}"><td>${n.replace('⭐ ','')}${k=='lightgbm'?' <span class="pill">★ Retenu</span>':''}<td>${num(a,2)} %<td>${num(r,2)} %<td>${num(f,4)}<td>${num(u,4)}<td>${c.toLocaleString('en')}<td>${s}`).join('');
 function choisir(k){$('mod').value=k;[...$('tm').rows].forEach(r=>r.classList.toggle('sel',r.dataset.k==k));const[n,,s,a,r,,u,c]=MODELS[k];
-$('kpi').innerHTML=[['Modèle sélectionné',n.split(' (')[0]],['Accuracy',num(a,2)+' %'],['Recall',num(r,2)+' %'],['ROC AUC',num(u,4)],['Coût test',c.toLocaleString('fr')],['Seuil de décision',s]].map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('')}
+$('kpi').innerHTML=[['Selected Model',n.split(' (')[0]],['Accuracy',num(a,2)+' %'],['Recall',num(r,2)+' %'],['ROC AUC',num(u,4)],['Test Cost',c.toLocaleString('en')],['Decision Threshold',s]].map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('')}
 $('tm').onclick=e=>{choisir(e.target.closest('tr').dataset.k);perime()};$('mod').onchange=e=>{choisir(e.target.value);perime()};
-$('f').innerHTML=['Contexte spatio-temporel',"Nature de l'incident",'Profil de la victime'].map((t,i)=>`<div class="card"><h2>${t}</h2><div class="fields">${FIELDS.map((f,j)=>f.s!=i?'':`<div class="fld"><span class="tech">${f.n}</span><label for="c${j}">${f.label}</label>${f.opts?`<select id="c${j}">${Object.entries(f.opts).map(([v,l])=>`<option value="${v}">${v} — ${l}</option>`).join('')}</select>`:`<input id="c${j}" type="number" step="${f.dec?'any':1}">`}<small>${f.aide}</small><small id="e${j}"></small></div>`).join('')}</div></div>`).join('');
+$('f').innerHTML=['Spatio-Temporal Context','Incident Details','Victim Profile'].map((t,i)=>`<div class="card"><h2>${t}</h2><div class="fields">${FIELDS.map((f,j)=>f.s!=i?'':`<div class="fld"><span class="tech">${f.n}</span><label for="c${j}">${f.label}</label>${f.opts?`<select id="c${j}">${Object.entries(f.opts).map(([v,l])=>`<option value="${v}">${v} — ${l}</option>`).join('')}</select>`:`<input id="c${j}" type="number" step="${f.dec?'any':1}">`}<small>${f.aide}</small><small id="e${j}"></small></div>`).join('')}</div></div>`).join('');
 function check(){let n=0;FIELDS.forEach((f,j)=>{const el=$('c'+j),v=el.value,x=+v;let m='',w='';
-if(!f.opts){if(v==='')m='Champ obligatoire (nombre).';else if(!f.dec&&!Number.isInteger(x))m='Un nombre entier est attendu.';else if(x<f.lo||x>f.hi)m=`Valeur permise : de ${f.lo} à ${f.hi}.`;
-else if(f.n=='TIME OCC'){if(x%100>59)m='Les minutes doivent être entre 00 et 59.';else w='Heure : '+String(x/100|0).padStart(2,'0')+':'+String(x%100).padStart(2,'0')}
-if(!m&&f.n=='AREA'&&x!=1&&x!=4)w='Zone hors des données d’entraînement (1 et 4) : résultat peu fiable.'}
+if(!f.opts){if(v==='')m='Required field (number).';else if(!f.dec&&!Number.isInteger(x))m='An integer is required.';else if(x<f.lo||x>f.hi)m=`Allowed range: ${f.lo} to ${f.hi}.`;
+else if(f.n=='TIME OCC'){if(x%100>59)m='Minutes must be between 00 and 59.';else w='Time: '+String(x/100|0).padStart(2,'0')+':'+String(x%100).padStart(2,'0')}
+if(!m&&f.n=='AREA'&&x!=1&&x!=4)w='Area outside training data (1 and 4): prediction may be less reliable.'}
 el.closest('.fld').classList.toggle('bad',!!m);$('e'+j).textContent=m||w;$('e'+j).className=m?'err':'warn';if(m)n++});
-$('bp').disabled=$('bc').disabled=n>0;$('etat').textContent=n?n+' champ(s) à corriger avant de prédire.':'Les 13 champs sont valides.'}
+$('bp').disabled=$('bc').disabled=n>0;$('etat').textContent=n?n+' field(s) to fix before predicting.':'All 13 fields are valid.'}
 const lire=()=>Object.fromEntries(FIELDS.map((f,j)=>{const v=$('c'+j).value;return[f.n,f.opts&&isNaN(v)?v:+v]}));
-function vider(){$('res').className='card';$('res').innerHTML='<h2>Résultat</h2><small>Vérifiez le dossier, puis lancez la prédiction.</small>';$('cmp').hidden=true}
+function vider(){$('res').className='card';$('res').innerHTML='<h2>Result</h2><small>Check the case fields, then run prediction.</small>';$('cmp').hidden=true}
 function perime(){if($('res').querySelector('svg'))$('res').classList.add('old');$('cmp').hidden=true}
 function remplir(d){FIELDS.forEach((f,j)=>$('c'+j).value=d?d[f.n]:f.d);check();vider()}
 async function api(url,body){$('bar').className='on';try{const r=await fetch(url,body&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),j=await r.json();
-if(!r.ok)throw Error(Array.isArray(j.detail)?j.detail.map(x=>x.loc.at(-1)+' : '+x.msg).join(' ; '):j.detail);return j}catch(e){toast('Erreur. '+e.message)}finally{$('bar').className=''}}
+if(!r.ok)throw Error(Array.isArray(j.detail)?j.detail.map(x=>x.loc.at(-1)+' : '+x.msg).join(' ; '):j.detail);return j}catch(e){toast('Error. '+e.message)}finally{$('bar').className=''}}
 $('bp').onclick=async()=>{const d=lire(),r=await api('/api/predict',{modele:$('mod').value,dossier:d});if(!r)return;const m=MODELS[r.cle],arc='M16 100A84 84 0 0 1 184 100';
-$('res').className='card';$('res').innerHTML=`<span class="pill ${r.classe?'ok':''}">${verdict(r.classe)}</span><svg viewBox="0 0 200 112" role="img" aria-label="Probabilité ${pc(r.proba)}"><path d="${arc}"/><path class="v" pathLength="100" d="${arc}"/><line x1="4" x2="30" y1="100" y2="100" transform="rotate(${180*r.seuil} 100 100)"/><text x="100" y="98">${pc(r.proba)}</text></svg><p>${Math.abs(100*(r.proba-r.seuil)).toFixed(1)} points ${r.classe?'au-dessus':'en dessous'} du seuil (trait rouge : ${r.seuil})</p><dl><dt>Modèle<dd>${r.nom.split(' (')[0]}<dt>Accuracy<dd>${num(m[3],2)} %<dt>Recall<dd>${num(m[4],2)} %<dt>F1-score<dd>${num(m[5],4)}<dt>Coût test<dd>${m[7]}</dl>${avis}`;
+$('res').className='card';$('res').innerHTML=`<span class="pill ${r.classe?'ok':''}">${verdict(r.classe)}</span><svg viewBox="0 0 200 112" role="img" aria-label="Probability ${pc(r.proba)}"><path d="${arc}"/><path class="v" pathLength="100" d="${arc}"/><line x1="4" x2="30" y1="100" y2="100" transform="rotate(${180*r.seuil} 100 100)"/><text x="100" y="98">${pc(r.proba)}</text></svg><p>${Math.abs(100*(r.proba-r.seuil)).toFixed(1)} points ${r.classe?'above':'below'} threshold (red line: ${r.seuil})</p><dl><dt>Model<dd>${r.nom.split(' (')[0]}<dt>Accuracy<dd>${num(m[3],2)} %<dt>Recall<dd>${num(m[4],2)} %<dt>F1-score<dd>${num(m[5],4)}<dt>Test Cost<dd>${m[7]}</dl>${avis}`;
 setTimeout(()=>$('res').querySelector('.v').style.strokeDasharray=100*r.proba+' 100',50);$('res').scrollIntoView({block:'nearest'});
 H.unshift([r.nom,pc(r.proba),r.classe?'Élucidée':'Non élucidée',d['Crm Cd'],d.AREA]);$('hist').innerHTML=H.map(l=>'<tr><td>'+l.join('<td>')).join('')};
 $('bc').onclick=async()=>{const l=await api('/api/compare',lire());if(!l)return;const ok=l.filter(r=>!r.erreur);$('cmp').hidden=false;
-$('cmp').innerHTML=`<h2>${ok.filter(r=>r.classe).length} modèle(s) sur ${ok.length} disponibles prédisent « élucidée »</h2><div class="scroll"><table><tr><th>Modèle<th>Probabilité et seuil<th>Valeur<th>Seuil<th>Verdict</tr>${l.map(r=>`<tr><td>${r.nom}`+(r.erreur?'<td colspan="4">Indisponible':`<td><span class="mini"><i style="width:${100*r.proba}%"></i><b style="left:${100*r.seuil}%"></b></span><td>${pc(r.proba)}<td>${r.seuil}<td>${verdict(r.classe)}`)).join('')}</table></div>${avis}`;$('cmp').scrollIntoView({block:'nearest'})};
-$('bs').onclick=async()=>{const r=await api('/api/sample');if(!r)return;remplir(r.dossier);toast('Dossier réel chargé depuis test.csv');if(r.reel!=null)$('etat').textContent='Résultat réellement observé : '+verdict(r.reel)};
+$('cmp').innerHTML=`<h2>${ok.filter(r=>r.classe).length} model(s) out of ${ok.length} available predict 'Cleared'</h2><div class="scroll"><table><tr><th>Model<th>Probability & Threshold<th>Value<th>Threshold<th>Verdict</tr>${l.map(r=>`<tr><td>${r.nom}`+(r.erreur?'<td colspan="4">Unavailable':`<td><span class="mini"><i style="width:${100*r.proba}%"></i><b style="left:${100*r.seuil}%"></b></span><td>${pc(r.proba)}<td>${r.seuil}<td>${verdict(r.classe)}`)).join('')}</table></div>${avis}`;$('cmp').scrollIntoView({block:'nearest'})};
+$('bs').onclick=async()=>{const r=await api('/api/sample');if(!r)return;remplir(r.dossier);toast('Real case loaded from test.csv');if(r.reel!=null)$('etat').textContent='Actual observed outcome: '+verdict(r.reel)};
 $('br').onclick=()=>remplir();
-$('bx').onclick=()=>{if(!H.length)return toast('Aucune prédiction à exporter.');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffModele;Probabilite;Verdict;Infraction;Zone\n'+H.map(l=>l.join(';')).join('\n')],{type:'text/csv'}));a.download='historique.csv';a.click()};
+$('bx').onclick=()=>{if(!H.length)return toast('No predictions to export.');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffModele;Probabilite;Verdict;Infraction;Zone\n'+H.map(l=>l.join(';')).join('\n')],{type:'text/csv'}));a.download='session_history.csv';a.click()};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button:not(:disabled)');if(!b)return;const s=document.createElement('span'),r=b.getBoundingClientRect();s.className='rip';s.style.left=e.clientX-r.left-10+'px';s.style.top=e.clientY-r.top-10+'px';b.append(s);setTimeout(()=>s.remove(),500)});
 $('f').oninput=()=>{check();perime()};$('f').onsubmit=e=>e.preventDefault();choisir('lightgbm');remplir();
 </script></body></html>"""
