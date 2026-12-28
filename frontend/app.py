@@ -104,7 +104,8 @@ def predire(cle, d):
         if "champion" not in CACHE:
             CACHE["champion"] = ort.InferenceSession(str(ROOT / "packaging/model/model.onnx"), providers=["CPUExecutionProvider"])
         sess = CACHE["champion"]
-        feed = {i.name: np.array([[None if d[i.name] is None else (float(d[i.name]) if "float" in i.type else str(d[i.name]))]], dtype=object if "string" in i.type else np.float32) for i in sess.get_inputs()}
+        dc = {k.replace(' ', '_').replace('-', '_'): v for k, v in d.items()}
+        feed = {i.name: np.array([[None if dc[i.name] is None else (float(dc[i.name]) if "float" in i.type else str(dc[i.name]))]], dtype=object if "string" in i.type else np.float32) for i in sess.get_inputs()}
         out = sess.run(None, feed)
         probs = out[1][0] if len(out) > 1 else out[0][0]
         p = float(probs[1] if isinstance(probs, dict) else probs[-1])
