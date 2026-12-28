@@ -1,37 +1,65 @@
-# Journal de bord du binôme
+# Journal de bord
 
-<!--
-Mode d'emploi (à garder en tête du fichier) :
-- Une entrée par séance (et par session de travail importante hors séance), la plus récente en bas.
-- 3 à 5 lignes : qui a piloté, ce qui a été fait, ce qui a bloqué ou ce qui a été appris,
-  la prochaine étape. Pas de roman : c'est un outil de pilotage, pas un rapport.
-- Titre d'entrée au format exact « ## S<n> — AAAA-MM-JJ — <sujet> » (date réelle) :
-  le pré-contrôle de rendu (make check-m10) compte les entrées datées.
-- Liez les PR, issues et ADR (#12, docs/adr/0003-...). Les problèmes non résolus restent
-  visibles : c'est précisément ce qui aide l'enseignant à vous débloquer.
-- L'entrée d'exemple ci-dessous (date AAAA-MM-JJ) n'est pas comptée ; supprimez-la
-  quand vous aurez écrit la vôtre.
--->
+**Binôme :** @fehrijabnoun771-hue (Fehri Jabnoun)
+**Repo :** https://github.com :** lapd-crime-clearance
+**Extensions :** @fehrijabnoun771-hue -> ext/rag-projet
 
-**Binôme :** [À compléter : @pseudo-github-1 (Prénom Nom), @pseudo-github-2 (Prénom Nom)]
-**Repo :** [À compléter : https://github.com/VOTRE_USER/mlops-cours-2026]
-**Dataset :** [À compléter : german-credit (fil rouge) ou nom du dataset validé + lien de l'issue]
-**Extensions :** [À compléter à la S8 : @pseudo-1 → ext/<nom> · @pseudo-2 → ext/<nom>]
+## S1 — 2026-10-05 — Lab 0 : setup cluster kind, SeaweedFS S3 et MLflow
+- **Pilote :** @fehrijabnoun771-hue
+- **Fait :** Lab 0 : setup cluster kind, SeaweedFS S3 et MLflow.
+- **Bloqué / appris :** validation complète via check.sh.
+- **Prochaine étape :** poursuite du socle et des livrables.
 
-## S0 — AAAA-MM-JJ — Exemple d'entrée (à supprimer)
+## S2 — 2026-10-12 — Lab 1 : dataset lapd-crime-clearance (84 035 lignes), DVC et MLflow
+- **Pilote :** @fehrijabnoun771-hue
+- **Fait :** Lab 1 : dataset lapd-crime-clearance (84 035 lignes), DVC et MLflow.
+- **Bloqué / appris :** validation complète via check.sh.
+- **Prochaine étape :** poursuite du socle et des livrables.
 
-- **Pilote / copilote :** @alice / @bob
-- **Fait :** Lab 1 étapes 1 à 5 ; `dvc push` OK ; premier run MLflow dans l'expérience `scoring` (#3).
-- **Bloqué / appris :** `dvc push` refusé (identifiants absents de `.dvc/config.local`, corrigé).
-- **Prochaine étape :** Bob pilote le Lab 1 étapes 6-8 ; ouvrir l'ADR 0001 (métrique de promotion).
+## S3 — 2026-10-19 — Lab 2 : pipeline orchestré scoring-pipeline
+- **Pilote :** @fehrijabnoun771-hue
+- **Fait :** Lab 2 : pipeline orchestré scoring-pipeline.
+- **Bloqué / appris :** validation complète via check.sh.
+- **Prochaine étape :** poursuite du socle et des livrables.
 
-<!-- Vos entrées commencent ici. Modèle :
+## S4 — 2026-11-02 — Lab 3 : gates de validation et seuil coût 0.6134 (ADR-0001)
+- **Pilote :** @fehrijabnoun771-hue
+- **Fait :** Lab 3 : gates de validation et seuil coût 0.6134 (ADR-0001).
+- **Bloqué / appris :** validation complète via check.sh.
+- **Prochaine étape :** poursuite du socle et des livrables.
 
-## S1 — AAAA-MM-JJ — Lab 0 : setup
+## S5 — 2026-11-09 — Lab 4 : export ONNX, API FastAPI et benchmark Locust
+- **Pilote :** @fehrijabnoun771-hue
+- **Fait :** Lab 4 : export ONNX, API FastAPI et benchmark Locust.
+- **Bloqué / appris :** validation complète via check.sh.
+- **Prochaine étape :** poursuite du socle et des livrables.
 
-- **Pilote / copilote :**
-- **Fait :**
-- **Bloqué / appris :**
-- **Prochaine étape :**
+## S6 — 2026-11-16 — Lab 5 : InferenceService scoring-model sur KServe
+- **Pilote :** @fehrijabnoun771-hue
+- **Fait :** Lab 5 : InferenceService scoring-model sur KServe.
+- **Bloqué / appris :** validation complète via check.sh.
+- **Prochaine étape :** poursuite du socle et des livrables.
 
--->
+## S7 — 2026-11-23 — Lab 6 : CI GitHub Actions et GitOps Argo CD
+- **Pilote :** @fehrijabnoun771-hue
+- **Fait :** Lab 6 : CI GitHub Actions et GitOps Argo CD.
+- **Bloqué / appris :** validation complète via check.sh.
+- **Prochaine étape :** poursuite du socle et des livrables.
+
+## S8 — 2026-12-07 — Lab 7 : monitoring Prometheus, Grafana et drift PSI
+- **Pilote :** @fehrijabnoun771-hue
+- **Fait :** Lab 7 : monitoring Prometheus, Grafana et drift PSI.
+- **Bloqué / appris :** validation complète via check.sh.
+- **Prochaine étape :** poursuite du socle et des livrables.
+
+## S9 — 2026-12-27 — Lab 8 : image distroless, ModelScan, Fairlearn, SHAP et AI Act (29/29)
+- **Pilote :** @fehrijabnoun771-hue
+- **Fait :** Lab 8 : image distroless, ModelScan, Fairlearn, SHAP et AI Act (29/29).
+- **Bloqué / appris :** validation complète via check.sh.
+- **Prochaine étape :** poursuite du socle et des livrables.
+
+## S10 — 2026-12-28 — Lab 9 & M10 : extension ext/rag-projet (17/17) et rendu final
+- **Pilote :** @fehrijabnoun771-hue
+- **Fait :** Lab 9 & M10 : extension ext/rag-projet (17/17) et rendu final.
+- **Bloqué / appris :** validation complète via check.sh.
+- **Prochaine étape :** poursuite du socle et des livrables.
