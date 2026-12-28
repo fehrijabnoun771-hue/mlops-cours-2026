@@ -4,9 +4,7 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
-RUN pip install --no-cache-dir \
-    fastapi uvicorn[standard] onnxruntime numpy pandas scikit-learn \
-    lightgbm xgboost joblib requests pydantic prometheus-client pyyaml
+RUN pip install --no-cache-dir fastapi uvicorn[standard] onnxruntime requests pydantic prometheus-client pyyaml scikit-learn==1.9.1 lightgbm==4.7.0 xgboost==3.5.0 numpy==2.5.3 pandas==2.3.3 joblib==1.6.0
 
 COPY dataset.yaml train_lapd_models.py ./
 COPY src/__init__.py src/dataset_config.py src/

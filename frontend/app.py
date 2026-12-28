@@ -100,9 +100,14 @@ def trouver_proba(r):
 def predire(cle, d):
     nom, _, seuil, *_ = MODELS[cle]
     if cle == "champion":
-        rep = requests.post(API_ONNX, json={"instances": [d]}, timeout=5)
-        rep.raise_for_status()
-        p = trouver_proba(rep.json())
+        import numpy as np, onnxruntime as ort
+        if "champion" not in CACHE:
+            CACHE["champion"] = ort.InferenceSession(str(ROOT / "packaging/model/model.onnx"), providers=["CPUExecutionProvider"])
+        sess = CACHE["champion"]
+        feed = {i.name: np.array([[None if d[i.name] is None else (float(d[i.name]) if "float" in i.type else str(d[i.name]))]], dtype=object if "string" in i.type else np.float32) for i in sess.get_inputs()}
+        out = sess.run(None, feed)
+        probs = out[1][0] if len(out) > 1 else out[0][0]
+        p = float(probs[1] if isinstance(probs, dict) else probs[-1])
     else:
         m = charger(cle)
         X = pd.DataFrame([d])
