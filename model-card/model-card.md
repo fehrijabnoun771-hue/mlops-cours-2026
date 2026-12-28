@@ -4,8 +4,8 @@
 
 - **Nom et version** : `scoring-model` v3 (alias `@champion`)
 - **Type de modèle** : Pipeline scikit-learn (`LogisticRegression`) exporté en ONNX (`packaging/model/model.onnx`)
-- **Seuil de décision** : `0.6134` (minimisation du coût métier asymétrique)
-- **Artefacts et traçabilité** : MLflow Registry (`fff56ae4e9a043caa8a5ec9112339824`), données DVC, déploiement GitOps Argo CD
+- **Seuil de décision** : `0.6134`
+- **Artefacts et traçabilité** : MLflow Registry (`10ca3f5871fa4023af8f034c55e217a8`), données DVC, déploiement GitOps Argo CD
 
 ## 2. Usage prévu
 
@@ -16,36 +16,41 @@
 ## 3. Facteurs
 
 - **Attributs sensibles audités (`dataset.yaml`)** : `Vict Age` (tranches `<25`, `>=25`), `Vict Sex`, `Vict Descent`.
-- **Proxies identifiés** : Des variables corrélées (`AREA`, `Premis Cd`, `Crm Cd`, `weapon_present`) permettent de reconstituer partiellement les groupes sensibles même après suppression de la colonne.
+- **Proxies identifiés** :
+  - `Vict Age` : Proxy : le groupe se devine sans la colonne avec une AUC de 0.85 ; variables les plus révélatrices : TIME OCC (0.64), LAT (0.64), LON (0.64)
+  - `Vict Sex` : Proxy : le groupe se devine sans la colonne avec une AUC de 0.69 ; variables les plus révélatrices : TIME OCC (0.45), Vict Age (0.45), LAT (0.45)
+  - `Vict Descent` : Proxy : le groupe se devine sans la colonne avec une AUC de 0.59 ; variables les plus révélatrices : TIME OCC (0.38), Vict Age (0.38), LAT (0.38)
 - **Facteurs d'environnement** : Distribution temporelle et géographique des dossiers (`TIME OCC`, `LAT`, `LON`, `report_delay_days`).
 
 ## 4. Métriques
 
-- **Performance globale au seuil `0.6134`** : taux de refus `26.8%`, coût métier total `5446` sur `16807` dossiers de test.
+- Seuil 0.6134, refus 26.8%, coût 5446 sur 16807 dossiers.
 
-### Attribut sensible : `Vict Age`
+### Vict Age
 
-- **Demographic Parity Diff** : `0.296` | **Ratio acceptation (4/5)** : `0.675` | **Equalized Odds Diff** : `0.457`
+DP diff 0.296, ratio 0.675, EO diff 0.457
 
-| Groupe | n | Défaut réel | Refus [IC 95 %] | TPR | FPR | Coût/demande |
+| Groupe | n | Défaut | Refus [IC 95 %] | TPR | FPR | Coût |
 |---|---|---|---|---|---|---|
 | <25 | 1856 | 22% | 39% [36% ; 41%] | 76% | 28% | 0.37 |
 | >=25 | 10848 | 19% | 31% [31% ; 32%] | 72% | 22% | 0.34 |
 | nan | 4103 | 10% | 9% [8% ; 10%] | 31% | 7% | 0.27 |
-### Attribut sensible : `Vict Sex`
 
-- **Demographic Parity Diff** : `0.318` | **Ratio acceptation (4/5)** : `0.659` | **Equalized Odds Diff** : `0.526`
+### Vict Sex
 
-| Groupe | n | Défaut réel | Refus [IC 95 %] | TPR | FPR | Coût/demande |
+DP diff 0.318, ratio 0.659, EO diff 0.526
+
+| Groupe | n | Défaut | Refus [IC 95 %] | TPR | FPR | Coût |
 |---|---|---|---|---|---|---|
 | F | 5636 | 23% | 39% [37% ; 40%] | 81% | 26% | 0.34 |
 | M | 7822 | 16% | 27% [26% ; 28%] | 62% | 20% | 0.36 |
 | X | 3349 | 9% | 7% [6% ; 8%] | 28% | 5% | 0.23 |
-### Attribut sensible : `Vict Descent`
 
-- **Demographic Parity Diff** : `0.406` | **Ratio acceptation (4/5)** : `0.594` | **Equalized Odds Diff** : `0.773`
+### Vict Descent
 
-| Groupe | n | Défaut réel | Refus [IC 95 %] | TPR | FPR | Coût/demande |
+DP diff 0.406, ratio 0.594, EO diff 0.773
+
+| Groupe | n | Défaut | Refus [IC 95 %] | TPR | FPR | Coût |
 |---|---|---|---|---|---|---|
 | A | 397 | 18% | 22% [19% ; 26%] | 63% | 13% | 0.31 |
 | B | 2552 | 20% | 38% [36% ; 40%] | 74% | 29% | 0.39 |
@@ -84,29 +89,31 @@
   - *Sans l'attribut* (`sans_attribut`) : insuffisant en raison des variables proxies corrélées.
   - *ThresholdOptimizer (coût)* : réduit l'écart d'equalized odds mais utilise explicitement l'attribut sensible au moment de la prédiction.
   - *ExponentiatedGradient (coût)* : n'utilise pas l'attribut en prédiction tout en maintenant le coût métier maîtrisé.
-- **Décision** : Aucune mitigation post-traitement différenciée n'est activée en production ; recommandation d'un ré-entraînement *in-processing* sous contrainte validé par le comité de gouvernance.
+- **Décision** : aucune atténuation n'est activée en production ; un ré-entraînement sous contrainte reste à valider (aucun comité formel à ce jour).
 
-### Atténuation — `Vict Age` (précision proxy : `0.85`)
+### Atténuation : Vict Age
 
-| Stratégie | Coût | Δ coût | DP diff | Ratio acc. | EO diff | Attribut en prod |
+| Stratégie | Coût | Δ coût | DP diff | Ratio | EO diff | Attribut en prod |
 |---|---|---|---|---|---|---|
 | champion | 5446 | +0.0% | 0.296 | 0.67 | 0.457 | oui |
 | sans_attribut | 5612 | +3.0% | 0.279 | 0.70 | 0.436 | non |
 | threshold_optimizer_accuracy | 8103 | +48.8% | 0.007 | 0.99 | 0.066 | oui |
 | threshold_optimizer_cout | 5858 | +7.6% | 0.064 | 0.91 | 0.036 | oui |
 | exponentiated_gradient | 5953 | +9.3% | 0.102 | 0.87 | 0.063 | non |
-### Atténuation — `Vict Sex` (précision proxy : `0.69`)
 
-| Stratégie | Coût | Δ coût | DP diff | Ratio acc. | EO diff | Attribut en prod |
+### Atténuation : Vict Sex
+
+| Stratégie | Coût | Δ coût | DP diff | Ratio | EO diff | Attribut en prod |
 |---|---|---|---|---|---|---|
 | champion | 5446 | +0.0% | 0.318 | 0.66 | 0.526 | oui |
 | sans_attribut | 5695 | +4.6% | 0.317 | 0.66 | 0.552 | non |
 | threshold_optimizer_accuracy | 8215 | +50.8% | 0.002 | 1.00 | 0.054 | oui |
 | threshold_optimizer_cout | 6166 | +13.2% | 0.065 | 0.92 | 0.044 | oui |
 | exponentiated_gradient | 6011 | +10.4% | 0.095 | 0.88 | 0.114 | non |
-### Atténuation — `Vict Descent` (précision proxy : `0.59`)
 
-| Stratégie | Coût | Δ coût | DP diff | Ratio acc. | EO diff | Attribut en prod |
+### Atténuation : Vict Descent
+
+| Stratégie | Coût | Δ coût | DP diff | Ratio | EO diff | Attribut en prod |
 |---|---|---|---|---|---|---|
 | champion | 5446 | +0.0% | 0.394 | 0.61 | 0.772 | oui |
 | sans_attribut | 5635 | +3.5% | 0.376 | 0.62 | 0.737 | non |

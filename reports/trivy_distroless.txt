@@ -1,0 +1,179 @@
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┐
+│                                      Target                                      │    Type    │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ scoring-api:distroless (debian 13.8)                                             │   debian   │       20        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ Python                                                                           │ python-pkg │        1        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/annotated_doc-0.0.7.dist-info/METADATA     │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/annotated_types-0.8.0.dist-info/METADATA   │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/anyio-4.16.0.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/click-8.5.1.dist-info/METADATA             │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/fastapi-0.142.2.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/flatbuffers-26.12.11.dist-info/METADATA    │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/h11-0.16.0.dist-info/METADATA              │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/httptools-0.9.0.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/idna-3.22.dist-info/METADATA               │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/numpy-2.5.3.dist-info/METADATA             │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/onnxruntime-1.30.0.dist-info/METADATA      │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/opentelemetry_api-1.46.2.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/packaging-26.4.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/pandas-2.3.3.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/pip-26.3.1.dist-info/METADATA              │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/prometheus_client-0.24.1.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/protobuf-7.37.1.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/pydantic-2.13.5.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/pydantic_core-2.46.5.dist-info/METADATA    │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/python_dateutil-4.0.0.dist-info/METADATA   │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/python_dotenv-1.2.5.dist-info/METADATA     │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/pytz-2026.6.dist-info/METADATA             │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/pyyaml-6.0.3.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/starlette-1.11.2.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/typing_inspection-0.4.5.dist-info/METADATA │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/tzdata-2026.6.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/uvicorn-0.54.0.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/uvloop-0.24.0.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/watchfiles-1.3.0.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.12/site-packages/websockets-17.4.dist-info/METADATA         │ python-pkg │        0        │
+└──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+scoring-api:distroless (debian 13.8)
+====================================
+Total: 20 (HIGH: 20, CRITICAL: 0)
+
+┌──────────────┬─────────────────┬──────────┬──────────┬─────────────────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│   Library    │  Vulnerability  │ Severity │  Status  │      Installed Version      │ Fixed Version │                            Title                             │
+├──────────────┼─────────────────┼──────────┼──────────┼─────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libc6        │ CVE-2026-146838 │ HIGH     │ affected │ 2.41-12+deb13u6+dhi3        │               │ glibc: glibc: Arbitrary code execution via buffer overflow   │
+│              │                 │          │          │                             │               │ in character conversion routines...                          │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-146838                  │
+├──────────────┼─────────────────┤          │          ├─────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libexpat1    │ CVE-2026-113351 │          │          │ 2.9.0-1~deb13u1+dhi6        │               │ expat: expat: Denial of Service via improper memory tracking │
+│              │                 │          │          │                             │               │ in XML_ParserReset                                           │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-113351                  │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-115506 │          │          │                             │               │ expat: expat: Denial of Service via delayed entity           │
+│              │                 │          │          │                             │               │ amplification detection                                      │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-115506                  │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-117610 │          │          │                             │               │ expat: expat: Denial of Service via NULL pointer dereference │
+│              │                 │          │          │                             │               │ in external entity...                                        │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-117610                  │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-118370 │          │          │                             │               │ expat: expat: Denial of Service via integer overflow during  │
+│              │                 │          │          │                             │               │ XML attribute parsing...                                     │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-118370                  │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-137992 │          │          │                             │               │ expat: expat: Denial of Service via duplicate XML attribute  │
+│              │                 │          │          │                             │               │ declarations                                                 │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-137992                  │
+├──────────────┼─────────────────┤          │          ├─────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libncursesw6 │ CVE-2025-69720  │          │          │ 6.5+20250216-2+deb13u0+dhi6 │               │ ncurses: ncurses: Buffer overflow vulnerability may lead to  │
+│              │                 │          │          │                             │               │ arbitrary code execution.                                    │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2025-69720                   │
+├──────────────┼─────────────────┤          │          ├─────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libsqlite3-0 │ CVE-2026-119373 │          │          │ 3.46.1-7+deb13u2+dhi10      │               │ sqlite: sqlite: Denial of service via heap-based buffer      │
+│              │                 │          │          │                             │               │ overflow in FTS5                                             │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-119373                  │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-119374 │          │          │                             │               │ sqlite: sqlite: Arbitrary code execution via corrupted FTS5  │
+│              │                 │          │          │                             │               │ index                                                        │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-119374                  │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-119379 │          │          │                             │               │ sqlite: sqlite: Arbitrary code execution via crafted session │
+│              │                 │          │          │                             │               │ changesets                                                   │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-119379                  │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-119586 │          │          │                             │               │ sqlite: sqlite: Arbitrary command execution via .recover     │
+│              │                 │          │          │                             │               │ command                                                      │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-119586                  │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-154739 │          │          │                             │               │ sqlite: SQLite: Arbitrary code execution via heap buffer     │
+│              │                 │          │          │                             │               │ overflow in FTS5 NEAR...                                     │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-154739                  │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-154740 │          │          │                             │               │ sqlite: sqlite: Arbitrary code execution via heap buffer     │
+│              │                 │          │          │                             │               │ overflow in FTS5                                             │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-154740                  │
+├──────────────┼─────────────────┤          │          ├─────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libtinfo6    │ CVE-2025-69720  │          │          │ 6.5+20250216-2+deb13u0+dhi6 │               │ ncurses: ncurses: Buffer overflow vulnerability may lead to  │
+│              │                 │          │          │                             │               │ arbitrary code execution.                                    │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2025-69720                   │
+├──────────────┼─────────────────┤          │          ├─────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libuuid1     │ CVE-2026-76642  │          │          │ 2.41.5-0+deb13u1+dhi5       │               │ util-linux: util-linux: failed external mount helper still   │
+│              │                 │          │          │                             │               │ runs privileged X-mount post-hooks                           │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-78408  │          │          │                             │               │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│              │                 │          │          │                             │               │ cgroup migration authority                                   │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-78409  │          │          │                             │               │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│              │                 │          │          │                             │               │ resolution can escape via intermediate symlinks              │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│              ├─────────────────┤          │          │                             ├───────────────┼──────────────────────────────────────────────────────────────┤
+│              │ CVE-2026-78410  │          │          │                             │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│              │                 │          │          │                             │               │ the source, allowing X-mount.owner/group/mode...             │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+├──────────────┼─────────────────┤          │          ├─────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ ncurses-base │ CVE-2025-69720  │          │          │ 6.5+20250216-2+deb13u0+dhi6 │               │ ncurses: ncurses: Buffer overflow vulnerability may lead to  │
+│              │                 │          │          │                             │               │ arbitrary code execution.                                    │
+│              │                 │          │          │                             │               │ https://avd.aquasec.com/nvd/cve-2025-69720                   │
+├──────────────┤                 │          │          │                             ├───────────────┤                                                              │
+│ ncurses-bin  │                 │          │          │                             │               │                                                              │
+│              │                 │          │          │                             │               │                                                              │
+│              │                 │          │          │                             │               │                                                              │
+└──────────────┴─────────────────┴──────────┴──────────┴─────────────────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘
+
+Python (python-pkg)
+===================
+Total: 1 (HIGH: 1, CRITICAL: 0)
+
+┌────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬────────────────────────────────────────────────────────┐
+│  Library   │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                         Title                          │
+├────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼────────────────────────────────────────────────────────┤
+│ setuptools │ CVE-2025-47273 │ HIGH     │ fixed  │ 70.3.0            │ 78.1.1        │ setuptools: Path Traversal Vulnerability in setuptools │
+│            │                │          │        │                   │               │ PackageIndex                                           │
+│            │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-47273             │
+└────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴────────────────────────────────────────────────────────┘
