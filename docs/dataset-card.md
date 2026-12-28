@@ -26,3 +26,14 @@ Données versionnées sous DVC sur SeaweedFS S3 ; dérive surveillée par Eviden
 
 ## Citation
 Los Angeles Police Department (2024). Crime Data from 2020 to 2024.
+
+## 8. Détails des variables et validation
+
+- **Variables numériques (6)** :
+  - `TIME OCC` : heure de signalement (`hhmm`)
+  - `Vict Age` : âge de la victime (`<= 0` imputé)
+  - `LAT` et `LON` : coordonnées arrondies à 2 décimales
+  - `report_delay_days` : délai en jours entre incident et signalement
+  - `weapon_present` : indicateur binaire présence d'arme (`0`/`1`)
+- **Variables catégorielles (7)** : `AREA`, `Rpt Dist No`, `Part 1-2`, `Crm Cd`, `Vict Sex`, `Vict Descent`, `Premis Cd`.
+- **Contrôles qualité** : schéma, plages de valeurs, détection de dérive PSI (`Lab 3` et `Lab 7`).

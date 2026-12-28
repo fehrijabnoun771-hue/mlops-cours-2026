@@ -155,3 +155,5 @@ DP diff 0.406, ratio 0.594, EO diff 0.773
 
 - **AI Act (Règlement (UE) 2024/1689)** : En usage pédagogique hors marché, le système est exempté ; en déploiement réel d'évaluation de solvabilité ou d'accès à des services essentiels (Annexe III, point 5 b), il est classé **à haut risque** (obligations applicables au 2 décembre 2027 selon le règlement Digital Omnibus (UE) 2026/1744).
 - **RGPD (Règlement (UE) 2016/679)** : Articles 13–15 et 22 encadrant les décisions individuelles automatisées et le droit à une explication intelligible des motifs (`reports/explanations_local.md`).
+
+- **Jeu de données et cible** : `lapd-crime-clearance` (cible binaire `cleared`).
